@@ -66,6 +66,8 @@ export const messages = {
     'pagination.page': 'Page',
     'pagination.of': 'Of',
 
+    'panel.recentlyUpdated': 'Recently Updated',
+
     'archives.title': 'Archives',
     'archives.empty': 'No Posts Yet.',
 
@@ -162,6 +164,8 @@ export const messages = {
     'pagination.next': 'Halaman Berikutnya',
     'pagination.page': 'Halaman',
     'pagination.of': 'Dari',
+
+    'panel.recentlyUpdated': 'Baru Diperbarui',
 
     'archives.title': 'Arsip',
     'archives.empty': 'Belum Ada Artikel.',
