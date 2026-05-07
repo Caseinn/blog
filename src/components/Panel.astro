@@ -1,0 +1,50 @@
+---
+/**
+ * Right-hand panel shown on XL screens: "Recently Updated"
+ * + "Trending Tags" widgets.
+ *
+ * On post pages we replace this with the article TOC (handled by PostLayout).
+ */
+import type { Locale } from '../config';
+import { getPosts, postPath } from '../utils/posts';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const posts = await getPosts(locale);
+
+const recent = posts
+  .slice()
+  .sort((a, b) => {
+    const at = (a.data.updatedDate ?? a.data.pubDate)?.valueOf?.() ?? 0;
+    const bt = (b.data.updatedDate ?? b.data.pubDate)?.valueOf?.() ?? 0;
+    return bt - at;
+  })
+  .slice(0, 5);
+---
+
+<div class="panel">
+  {
+    recent.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-base-content/70 mb-3 text-xs font-bold tracking-[0.1em] uppercase">
+          {t('nav.posts')}
+        </h2>
+        <ul class="aside-list">
+          {recent.map((post) => (
+            <li>
+              <a href={postPath(post)} class="aside-item truncate">
+                {post.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</div>
