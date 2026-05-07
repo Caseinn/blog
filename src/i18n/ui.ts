@@ -10,7 +10,7 @@ export const messages = {
   en: {
     'site.skipToContent': 'Skip To Content',
     'nav.home': 'Home',
-    'nav.posts': 'Posts',
+    'nav.posts': 'Blog',
     'nav.tags': 'Tags',
     'nav.categories': 'Categories',
     'nav.archives': 'Archives',
@@ -109,7 +109,7 @@ export const messages = {
   id: {
     'site.skipToContent': 'Lewati Ke Konten',
     'nav.home': 'Beranda',
-    'nav.posts': 'Artikel',
+    'nav.posts': 'Blog',
     'nav.tags': 'Tagar',
     'nav.categories': 'Kategori',
     'nav.archives': 'Arsip',

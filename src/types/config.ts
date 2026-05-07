@@ -34,6 +34,8 @@ export interface NavItem {
   href: string;
   /** Optional icon name (e.g. "home", "tags"). */
   icon?: string;
+  /** Per-locale path overrides. When set for a locale, replaces href entirely (no prefix added). */
+  localeHref?: Partial<Record<Locale, string>>;
 }
 
 export interface SocialLink {

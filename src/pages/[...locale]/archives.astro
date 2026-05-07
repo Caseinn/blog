@@ -6,10 +6,12 @@ import { useTranslations, formatDate } from '~/i18n/utils';
 import { getPosts, groupByYearMonth, postPath } from '~/utils/posts';
 
 export function getStaticPaths() {
-  return SITE.locales.map((l) => ({
-    params: { locale: l === SITE.defaultLocale ? undefined : l },
-    props: { locale: l },
-  }));
+  return SITE.locales
+    .filter((l) => l !== SITE.defaultLocale)
+    .map((l) => ({
+      params: { locale: l },
+      props: { locale: l },
+    }));
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);

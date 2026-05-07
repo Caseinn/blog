@@ -25,7 +25,7 @@ const avatarSrc = isStringAvatar ? avatar.trim() : '';
 
 const navItems = NAV.map((item) => ({
   ...item,
-  href: localizedPath(item.href, locale),
+  href: item.localeHref?.[locale] ?? localizedPath(item.href, locale),
   label: t(`nav.${item.key}` as UIKey),
 }));
 ---

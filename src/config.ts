@@ -98,8 +98,8 @@ export const NAV: readonly NavItem[] = [
   { key: 'home', href: '/', icon: 'lucide:home' },
   // { key: 'categories', href: '/categories', icon: 'lucide:layers' },
   // { key: 'tags', href: '/tags', icon: 'lucide:tag' },
-  { key: 'archives', href: '/archives', icon: 'lucide:archive' },
-  { key: 'about', href: '/about', icon: 'lucide:info' },
+  { key: 'archives', href: '/archives', icon: 'lucide:archive', localeHref: { id: '/arsip' } },
+  { key: 'about', href: '/about', icon: 'lucide:info', localeHref: { id: '/tentang' } },
 ] as const;
 
 /**

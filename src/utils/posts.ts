@@ -58,8 +58,8 @@ export function postPath(entry: Post): string {
   const slug = postSlug(entry);
   const path =
     entry.data.lang === SITE.defaultLocale
-      ? `/posts/${slug}/`
-      : `/${entry.data.lang}/posts/${slug}/`;
+      ? `/blog/${slug}/`
+      : `/${entry.data.lang}/blog/${slug}/`;
   return withBase(path);
 }
 

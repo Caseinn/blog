@@ -4,10 +4,12 @@ import PageLayout from '~/layouts/PageLayout.astro';
 import { SITE } from '~/config';
 
 export function getStaticPaths() {
-  return SITE.locales.map((l) => ({
-    params: { locale: l === SITE.defaultLocale ? undefined : l },
-    props: { locale: l },
-  }));
+  return SITE.locales
+    .filter((l) => l !== SITE.defaultLocale)
+    .map((l) => ({
+      params: { locale: l },
+      props: { locale: l },
+    }));
 }
 const { locale } = Astro.props;
 const entry = await getEntry('pages', `${locale}/about`);
