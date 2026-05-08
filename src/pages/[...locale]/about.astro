@@ -25,3 +25,7 @@ const { Content } = await render(entry);
 >
   <Content />
 </PageLayout>
+
+<script is:inline define:vars={{ links: { id: '/tentang' } }}>
+  window.__siteTranslations = links;
+</script>

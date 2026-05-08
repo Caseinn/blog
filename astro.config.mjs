@@ -78,6 +78,14 @@ export default defineConfig({
   // automatically (via `import.meta.env.BASE_URL`).
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'ignore',
+  redirects: {
+    '/en/tentang': '/en/about',
+    '/about': '/tentang',
+    '/en/arsip': '/en/archives',
+    '/archives': '/arsip',
+    '/en/cari': '/en/search',
+    '/search': '/cari',
+  },
   build: {
     format: 'directory',
   },

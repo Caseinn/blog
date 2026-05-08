@@ -17,3 +17,7 @@ const { Content } = await render(entry);
 >
   <Content />
 </PageLayout>
+
+<script is:inline define:vars={{ links: { en: '/en/about' } }}>
+  window.__siteTranslations = links;
+</script>

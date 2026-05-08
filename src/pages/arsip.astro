@@ -50,6 +50,10 @@ const groups = groupByYearMonth(posts, locale);
   }
 </BaseLayout>
 
+<script is:inline define:vars={{ links: { en: '/en/archives' } }}>
+  window.__siteTranslations = links;
+</script>
+
 <style>
   #archives {
     --tl-color: color-mix(in oklch, var(--color-base-content) 18%, transparent);

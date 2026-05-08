@@ -78,6 +78,10 @@ const i18n = {
   </div>
 </BaseLayout>
 
+<script is:inline define:vars={{ links: { en: '/en/search' } }}>
+  window.__siteTranslations = links;
+</script>
+
 <script>
   interface PagefindSearchData {
     url: string;
