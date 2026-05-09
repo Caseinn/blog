@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import PageLayout from '~/layouts/PageLayout.astro';
 import { SITE } from '~/config';
+import { withBase } from '~/i18n/utils';
 
 export function getStaticPaths() {
   return SITE.locales
@@ -15,6 +16,8 @@ const { locale } = Astro.props;
 const entry = await getEntry('pages', `${locale}/about`);
 if (!entry) return Astro.rewrite('/404');
 const { Content } = await render(entry);
+
+const idAboutPath = withBase('/tentang');
 ---
 
 <PageLayout
@@ -26,6 +29,6 @@ const { Content } = await render(entry);
   <Content />
 </PageLayout>
 
-<script is:inline define:vars={{ links: { id: '/tentang' } }}>
+<script is:inline define:vars={{ links: { id: idAboutPath } }}>
   window.__siteTranslations = links;
 </script>
