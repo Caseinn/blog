@@ -9,7 +9,6 @@
  * Route: /og/[...slug].png
  * Example: /og/welcome.png → OG image for the "welcome" post (EN)
  */
-/* global Response */
 import type { GetStaticPaths } from 'astro';
 import { generateOgImage } from '../../utils/og-image';
 import { getPosts, postSlug, type Post } from '../../utils/posts';
