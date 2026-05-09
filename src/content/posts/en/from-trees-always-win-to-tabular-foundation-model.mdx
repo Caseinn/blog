@@ -17,7 +17,7 @@ import img5 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-
 import img6 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-foundation-model/tabpfn-v2-architecture-overview.webp';
 import img7 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-foundation-model/tabpfn-decision-boundary.webp';
 
-Read a senior's thesis, browse papers online, scroll through Kaggle competition code. If the data is in a table, there's almost always one name that shows up. **XGBoost.** Almost always wins. Almost always the baseline that's hard to beat.
+You're reading a senior's thesis. Or scrolling through papers online. Or digging into Kaggle competition code. If the data sits in a table, one name keeps showing up. **XGBoost.** Almost always wins. Almost always the baseline that's hard to beat.
 
 Deep learning? For images, audio, text: incredible. But for tabular data, the story is different.
 
@@ -116,7 +116,7 @@ If the quality of ICL depends on the model's initial intuition, the next questio
 
 That's what **Prior-Data Fitted Networks (PFNs)** do. The premise is simple: if we can define what the "general shape" of datasets a model might encounter looks like, we can generate thousands of synthetic datasets matching that shape, then train a transformer to make accurate predictions on them.
 
-The training process works like this: for each synthetic dataset that gets generated, part of it becomes the examples the model sees, and the rest becomes the questions it has to answer. The model learns: given data like this, what prediction makes the most sense? Repeated millions of times across different datasets, until the model understands the general patterns.
+The training process works like this: for each synthetic dataset that gets generated, part of it becomes the examples the model sees, and the rest becomes the questions it has to answer. The model learns: given data like this, what prediction makes the most sense? This process is repeated millions of times across different datasets, until the model understands the general patterns.
 
 <figure>
   <div class="mx-auto max-w-xl">
@@ -143,7 +143,7 @@ TabPFN's prior was designed to mimic the distribution of datasets that might exi
 
 Training happened once: a 12-layer Transformer trained for 20 hours on 8 GPUs. After that, the model was never retrained. When given a new dataset, just feed the training data as context. The model responds in a single forward pass, in under a second.
 
-The results on 18 numerical datasets from OpenML-CC18 surprised many people. TabPFN outperformed XGBoost, LightGBM, and CatBoost, and matched the best AutoML systems allowed a full hour of tuning, with a large speed margin: 230× on CPU and 5,700× on GPU. Interestingly, TabPFN's errors were weakly correlated with tree-based model errors, meaning the two often fail in different places. When combined in an ensemble, the result was better than either alone.
+The results on 18 numerical datasets from OpenML-CC18 surprised many people. TabPFN outperformed XGBoost, LightGBM, and CatBoost, and matched the top AutoML systems given a full hour of tuning, with a large speed margin: 230× on CPU and 5,700× on GPU. Interestingly, TabPFN's errors were weakly correlated with tree-based model errors, meaning the two often fail in different places. When combined in an ensemble, the result was better than either alone.
 
 The results were also validated on 67 additional OpenML datasets with consistent findings. All code and trained models were released as open source with a scikit-learn interface. Just `fit` and `predict`. Community responses were mixed: some adopted it immediately, others were skeptical because the numbers seemed too good.
 
