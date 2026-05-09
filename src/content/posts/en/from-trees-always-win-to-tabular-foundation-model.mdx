@@ -17,7 +17,7 @@ import img5 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-
 import img6 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-foundation-model/tabpfn-v2-architecture-overview.webp';
 import img7 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-foundation-model/tabpfn-decision-boundary.webp';
 
-Read a senior's thesis, browse papers online, scroll through Kaggle competition code. If the data is in a table, there's almost always one name that shows up. **XGBoost.** Almost always wins. Almost always the baseline nobody can beat.
+Read a senior's thesis, browse papers online, scroll through Kaggle competition code. If the data is in a table, there's almost always one name that shows up. **XGBoost.** Almost always wins. Almost always the baseline that's hard to beat.
 
 Deep learning? For images, audio, text: incredible. But for tabular data, the story is different.
 
@@ -168,7 +168,7 @@ The architecture changed as well. V1 treated all data as a single token sequence
   </figcaption>
 </figure>
 
-In 2.8 seconds, TabPFN v2 outperformed CatBoost allowed 4 hours of tuning, with a 5,140× speedup for classification and 3,000× for regression. This paper was the first to use the term officially in its title: **tabular foundation model**.
+In 2.8 seconds, TabPFN v2 outperformed CatBoost given 4 hours of tuning, with a 5,140× speedup for classification and 3,000× for regression. This paper was the first to use the term officially in its title: **tabular foundation model**.
 
 Beyond raw performance, v2 gained capabilities that previously didn't exist in any tabular model: fine-tuning support, synthetic data generation, probability distribution estimation, and reusable embeddings.
 
@@ -178,7 +178,7 @@ The latest version, **TabPFN-2.5**, was released in November 2025 with capacity 
 
 ## Winning in an Unexpected Way
 
-If you had asked most ML researchers a few years ago how to beat trees on tabular data, the answer would almost certainly have been about architecture. Build a transformer better suited for tables, add smarter regularization, or train on more real tabular datasets. Everyone was looking for ways to force neural networks to work better in unfriendly territory.
+A few years ago, the standard answer to beating trees on tabular data was always architecture. Build a transformer better suited for tables, add smarter regularization, or train on more real tabular datasets. The common approach was to force neural networks to work better on this kind of data.
 
 TabPFN did none of that.
 
@@ -200,7 +200,7 @@ What was also unexpected was the decision boundary. Trees make decisions in a ri
   </figcaption>
 </figure>
 
-TabPFN also doesn't rely on scale. No trillions of parameters, no massive datasets. With a 12-layer transformer trained for 20 hours, TabPFN v1 already outperformed AutoML allowed a full hour of tuning. Its victory came not from size, but from how it represents the problem, and from a prior good enough to capture the diversity of real-world tabular data.
+TabPFN also doesn't rely on scale. No trillions of parameters, no massive datasets. With a 12-layer transformer trained for 20 hours, TabPFN v1 already outperformed AutoML given a full hour of tuning. Its success came not from size, but from how it represents the problem, and from a prior good enough to capture the diversity of real-world tabular data.
 
 And maybe that's the most unexpected lesson from this whole story. For domains where we can clearly define the structure, we don't need to wait for large amounts of real data. Just define the prior correctly, generate synthetic data from it, and train a model to perform inference on top of it. Real data isn't the only path.
 

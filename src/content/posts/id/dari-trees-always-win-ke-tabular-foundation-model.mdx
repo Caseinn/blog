@@ -148,7 +148,7 @@ Prior TabPFN dirancang untuk meniru distribusi dataset yang mungkin ada di dunia
 
 Training-nya dilakukan sekali: 12-layer Transformer dilatih selama 20 jam di 8 GPU. Setelah itu, model tidak pernah ditraining lagi. Kalau ada dataset baru, cukup masukkan data training sebagai konteks. Model langsung menjawab dalam satu forward pass, kurang dari satu detik.
 
-Hasilnya di 18 dataset numerik dari OpenML-CC18 cukup mengejutkan. TabPFN mengalahkan XGBoost, LightGBM, dan CatBoost, dan setara dengan AutoML terbaik yang diizinkan tuning satu jam penuh, dengan selisih kecepatan yang besar: 230× di CPU dan 5.700× di GPU. Yang menarik, error TabPFN berkorelasi rendah dengan error tree-based models, artinya keduanya sering salah di tempat yang berbeda. Ketika digabung dalam ensemble, hasilnya lebih baik dari masing-masing.
+Hasilnya di 18 dataset numerik dari OpenML-CC18 cukup mengejutkan. TabPFN mengalahkan XGBoost, LightGBM, dan CatBoost, dan setara dengan AutoML terbaik yang diizinkan tuning satu jam, dengan selisih kecepatan yang besar: 230× di CPU dan 5.700× di GPU. Yang menarik, error TabPFN berkorelasi rendah dengan error tree-based models, artinya keduanya sering salah di tempat yang berbeda. Ketika digabung dalam ensemble, hasilnya lebih baik dari masing-masing.
 
 Hasilnya juga divalidasi di 67 dataset tambahan dari OpenML dan konsisten. Semua kode dan model dirilis open source dengan antarmuka scikit-learn. Cukup `fit` dan `predict`. Responsnya dari komunitas beragam: sebagian langsung adopsi, sebagian skeptis karena angkanya terasa terlalu bagus.
 
@@ -173,7 +173,7 @@ Arsitekturnya juga berubah. V1 memperlakukan seluruh data sebagai satu urutan to
   </figcaption>
 </figure>
 
-Dalam 2,8 detik, TabPFN v2 mengalahkan CatBoost yang diizinkan tuning 4 jam penuh, dengan speedup 5.140× untuk klasifikasi dan 3.000× untuk regresi. Di paper inilah istilah itu dipakai secara resmi di judul untuk pertama kalinya: **tabular foundation model**.
+Dalam 2,8 detik, TabPFN v2 mengalahkan CatBoost yang diberi waktu tuning 4 jam, dengan speedup 5.140× untuk klasifikasi dan 3.000× untuk regresi. Di paper inilah istilah itu dipakai secara resmi di judul untuk pertama kalinya: **tabular foundation model**.
 
 Selain performa, v2 juga punya kemampuan yang sebelumnya tidak ada di model tabular manapun: bisa di-fine-tune, bisa menghasilkan data sintetis, bisa mengestimasi distribusi probabilitas, dan menghasilkan embedding yang bisa dipakai ulang.
 
@@ -183,7 +183,7 @@ Versi terbarunya, **TabPFN-2.5**, dirilis November 2025 dengan kapasitas yang na
 
 ## Menang Bukan dengan Cara yang Diduga
 
-Kalau kamu tanya ke sebagian besar peneliti ML beberapa tahun lalu tentang cara mengalahkan trees di tabular data, jawabannya hampir pasti soal arsitektur. Buat transformer yang lebih cocok untuk tabel, tambah regularisasi yang lebih cerdas, atau train di lebih banyak dataset tabular nyata. Semua orang mencari cara memaksa neural network bekerja lebih baik di terrain yang tidak ramah.
+Dulu, jawaban standar untuk mengalahkan trees di tabular data selalu soal arsitektur. Buat transformer yang lebih cocok untuk tabel, tambah regularisasi yang lebih cerdas, atau train di lebih banyak dataset tabular nyata. Pendekatan umumnya adalah memaksa neural network bekerja lebih baik di jenis data seperti ini.
 
 TabPFN tidak melakukan satupun dari itu.
 
@@ -205,7 +205,7 @@ Yang juga tidak terduga adalah decision boundary-nya. Trees membuat keputusan de
   </figcaption>
 </figure>
 
-TabPFN juga tidak mengandalkan skala. Tidak ada triliunan parameter, tidak ada dataset raksasa. Dengan transformer 12 layer yang dilatih 20 jam, TabPFN v1 sudah bisa mengalahkan AutoML yang tuning satu jam penuh. Kemenangannya bukan dari ukuran, tapi dari cara ia merepresentasikan masalah, dan dari prior yang cukup baik untuk menangkap keragaman tabular data di dunia nyata.
+TabPFN juga tidak mengandalkan skala. Tidak ada triliunan parameter, tidak ada dataset raksasa. Dengan transformer 12 layer yang dilatih 20 jam, TabPFN v1 sudah bisa mengalahkan AutoML yang diberi waktu tuning satu jam. Keberhasilannya bukan dari ukuran, tapi dari cara ia merepresentasikan masalah, dan dari prior yang cukup baik untuk menangkap keragaman tabular data di dunia nyata.
 
 Dan mungkin itulah pelajaran yang paling tidak terduga dari cerita ini. Untuk domain yang strukturnya bisa kita definisikan dengan baik, kita tidak perlu menunggu data nyata dalam jumlah besar. Cukup definisikan priornya dengan benar, generate data sintetisnya, dan train model untuk melakukan inferensi di atasnya. Data nyata bukan satu-satunya jalan.
 
