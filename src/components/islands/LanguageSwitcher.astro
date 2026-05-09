@@ -38,16 +38,14 @@ const fallbackBase = stripLocale(Astro.url.pathname);
      dead-end menu. */
   otherLocales.length > 0 && (
     <div class="dropdown dropdown-end">
-      <div
-        tabindex="0"
-        role="button"
+      <button
         class="social"
         aria-haspopup="menu"
         aria-label={t('lang.switcher')}
         title={t('lang.switcher')}
       >
         <Icon name="lucide:languages" width={16} height={16} />
-      </div>
+      </button>
       <ul
         tabindex="0"
         class="menu dropdown-content rounded-box border-base-300 bg-base-100 z-50 mt-2 w-44 border p-2 shadow-lg"
