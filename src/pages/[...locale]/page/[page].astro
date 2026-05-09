@@ -3,13 +3,14 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import PostList from '~/components/PostList.astro';
 import Pagination from '~/components/Pagination.astro';
 import { SITE } from '~/config';
+import type { Locale } from '~/config';
 import { localizedPath, useTranslations } from '~/i18n/utils';
 import { getPosts } from '~/utils/posts';
 
 interface Props {
   current: number;
   last: number;
-  locale: any;
+  locale: Locale;
 }
 
 export async function getStaticPaths() {

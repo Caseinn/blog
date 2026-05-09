@@ -1,5 +1,6 @@
 ---
 import { SITE } from '~/config';
+import type { Locale } from '~/config';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import PostList from '~/components/PostList.astro';
 import { useTranslations, localizedPath } from '~/i18n/utils';
@@ -7,7 +8,7 @@ import { getPosts, getCategoriesWithCount, slugify } from '~/utils/posts';
 
 interface Props {
   categoryName: string;
-  locale: any;
+  locale: Locale;
 }
 
 export async function getStaticPaths() {
