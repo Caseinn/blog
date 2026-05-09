@@ -71,7 +71,7 @@ export const SITE: SiteConfig = {
   /** Allow listing cards to grow when title/description content is longer. */
   dynamicPostCardHeight: false,
   /** Automatically generate Open Graph images for posts that don't have a `heroImage`. */
-  autoOgImage: true,
+  autoOgImage: false,
   /** Footer text/link controls. */
   footer: {
     leftText: undefined,

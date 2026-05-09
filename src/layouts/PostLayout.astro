@@ -107,6 +107,7 @@ const crumbs = [
     <header class="mb-8">
       <h1
         class="text-base-content text-3xl leading-tight font-extrabold tracking-tight sm:text-[2.25rem]"
+        data-pagefind-meta="title"
       >
         {post.data.title}
       </h1>
@@ -156,10 +157,9 @@ const crumbs = [
       )
     }
 
-    <div class="prose-blog max-w-none">
+    <div class="prose-blog max-w-none" data-pagefind-body>
       <slot />
     </div>
-
 
     <PostNav prev={prev} next={next} locale={locale} />
 

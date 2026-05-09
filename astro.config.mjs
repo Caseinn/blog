@@ -1,8 +1,8 @@
 // @ts-check
 import { defineConfig, fontProviders, svgoOptimizer } from 'astro/config';
 import process from 'node:process';
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -37,6 +37,47 @@ const SKIP_SITEMAP = process.env.CI_SKIP_SITEMAP === 'true';
  *
  * Crawlers ignore `<?xml-stylesheet ?>` entirely, so SEO is unaffected.
  */
+/**
+ * Wraps Astro's generated redirect stubs in a proper <html> element and
+ * adds `data-pagefind-ignore="all"` so Pagefind silently skips them
+ * instead of emitting "no <html> element" warnings.
+ *
+ * Astro's static redirects emit bare `<!doctype html>...<body>...</body>`
+ * without an outer <html> tag, which causes Pagefind to warn and skip.
+ * We just need a valid wrapper — the meta-refresh redirect still works.
+ */
+function wrapRedirectPages() {
+  const REDIRECT_PATHS = [
+    'about/index.html',
+    'archives/index.html',
+    'search/index.html',
+    'en/search/index.html',
+    'en/arsip/index.html',
+    'en/tentang/index.html',
+  ];
+  return {
+    name: 'wrap-redirect-pages',
+    hooks: {
+      'astro:build:done': (/** @type {{ dir: URL }} */ { dir }) => {
+        const distDir = fileURLToPath(dir);
+        for (const relPath of REDIRECT_PATHS) {
+          const fullPath = join(distDir, relPath);
+          try {
+            const html = readFileSync(fullPath, 'utf8');
+            if (html.includes('<html')) continue;
+            const fixed = html
+              .replace(/^(<!doctype html>)/i, '$1<html data-pagefind-ignore="all">')
+              .trimEnd() + '</html>';
+            writeFileSync(fullPath, fixed);
+          } catch {
+            // File doesn't exist (e.g. base path is set) — skip silently.
+          }
+        }
+      },
+    },
+  };
+}
+
 function rewriteSitemapXslToRelative() {
   return {
     name: 'rewrite-sitemap-xsl',
@@ -83,8 +124,6 @@ export default defineConfig({
     '/about': '/tentang',
     '/en/arsip': '/en/archives',
     '/archives': '/arsip',
-    '/en/cari': '/en/search',
-    '/search': '/cari',
   },
   build: {
     format: 'directory',
@@ -219,10 +258,30 @@ export default defineConfig({
           }),
           rewriteSitemapXslToRelative(),
         ]),
+    wrapRedirectPages(),
   ],
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        name: 'serve-pagefind-dev',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (!req.url?.startsWith('/_pagefind/')) return next();
+            const filePath = join(process.cwd(), 'dist', req.url.split('?')[0]);
+            if (!existsSync(filePath)) return next();
+            const mime = /** @type {Record<string,string>} */ ({
+              '.js': 'application/javascript',
+              '.css': 'text/css',
+              '.json': 'application/json',
+            })[extname(filePath)] ?? 'application/octet-stream';
+            res.setHeader('Content-Type', mime);
+            res.end(readFileSync(filePath));
+          });
+        },
+      },
+    ],
   },
 
   experimental: {

@@ -6,12 +6,10 @@ import { useTranslations, withBase } from '~/i18n/utils';
 import { Icon } from 'astro-icon/components';
 
 export function getStaticPaths() {
-  return SITE.locales
-    .filter((l) => l !== SITE.defaultLocale)
-    .map((l) => ({
-      params: { locale: l },
-      props: { locale: l },
-    }));
+  return SITE.locales.map((l) => ({
+    params: { locale: l === SITE.defaultLocale ? undefined : l },
+    props: { locale: l },
+  }));
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
@@ -86,10 +84,6 @@ const i18n = {
   </div>
 </BaseLayout>
 
-<script is:inline define:vars={{ links: { id: '/cari' } }}>
-  window.__siteTranslations = links;
-</script>
-
 <script>
   interface PagefindSearchData {
     url: string;
@@ -101,33 +95,15 @@ const i18n = {
     data: () => Promise<PagefindSearchData>;
   }
 
-  interface PagefindModule {
-    init?: () => Promise<void>;
-    // eslint-disable-next-line no-unused-vars
-    search: (term: string) => Promise<{ results: PagefindResult[] } | null>;
-  }
-
-  let pagefindModule: PagefindModule | null = null;
-  let loadPromise: Promise<PagefindModule> | null = null;
   let searchToken = 0;
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
   let PAGEFIND_SCRIPT: string | undefined;
   let I18N: Record<string, string> = {};
+  let pfImportSeq = 0;
 
   function loadPagefind() {
-    if (pagefindModule) return Promise.resolve(pagefindModule);
-    if (loadPromise) return loadPromise;
-    loadPromise = import(/* @vite-ignore */ PAGEFIND_SCRIPT as string)
-      .then(async (mod) => {
-        if (typeof mod.init === 'function') await mod.init();
-        pagefindModule = mod;
-        return mod;
-      })
-      .catch((err) => {
-        loadPromise = null;
-        throw err;
-      });
-    return loadPromise;
+    pfImportSeq++;
+    return import(/* @vite-ignore */ `${PAGEFIND_SCRIPT}?_t=${pfImportSeq}`);
   }
 
   function escapeHtml(s: string) {
@@ -220,6 +196,7 @@ const i18n = {
       const myToken = ++searchToken;
       try {
         const pf = await loadPagefind();
+        if (typeof pf.init === 'function') await pf.init();
         if (myToken !== searchToken) return;
         setSearching();
         const search = await pf.search(term);
@@ -228,10 +205,22 @@ const i18n = {
           setNoResults(term);
           return;
         }
-        const top = search.results.slice(0, 25);
+        const top = search.results.slice(0, 50);
         const data = await Promise.all(top.map((r: PagefindResult) => r.data()));
         if (myToken !== searchToken) return;
-        setResults(data);
+
+        // Filter by locale based on URL pattern
+        const path = window.location.pathname;
+        const isEn = /\/en(\/|$)/.test(path);
+        const filtered = isEn
+          ? data.filter((d) => d.url.includes('/en/'))
+          : data.filter((d) => !d.url.includes('/en/'));
+
+        if (!filtered.length) {
+          setNoResults(term);
+          return;
+        }
+        setResults(filtered.slice(0, 25));
       } catch (err) {
         console.error(err);
         results!.innerHTML = `<p class="text-error px-5 py-6 text-sm">Search index not available.</p>`;
