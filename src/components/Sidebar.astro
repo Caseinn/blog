@@ -91,11 +91,7 @@ const navItems = NAV.map((item) => ({
             (stripped !== home.replace(/\/+$/, '') && current.startsWith(stripped + '/'));
           return (
             <li>
-              <a
-                href={item.href}
-                aria-current={isActive ? 'page' : undefined}
-                class="nav-link"
-              >
+              <a href={item.href} aria-current={isActive ? 'page' : undefined} class="nav-link">
                 <Icon name={item.icon ?? 'lucide:home'} width={16} height={16} />
                 <span>{item.label}</span>
               </a>
@@ -115,7 +111,7 @@ const navItems = NAV.map((item) => ({
       SOCIALS.map((s) => (
         <a
           href={s.href.startsWith('/') ? withBase(s.href) : s.href}
-          rel="noopener"
+          rel="noopener noreferrer"
           class="social"
           aria-label={s.label}
           target={s.href.startsWith('http') ? '_blank' : undefined}
