@@ -844,3 +844,146 @@
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* =============================================
+   Archives timeline
+   ============================================= */
+#archives {
+  --tl-color: color-mix(in oklch, var(--color-base-content) 18%, transparent);
+  --tl-node: color-mix(in oklch, var(--color-base-content) 40%, transparent);
+  --tl-year-dot-bg: var(--color-base-100);
+  --tl-zebra: color-mix(in oklch, var(--color-base-content) 6%, transparent);
+  --tl-row-h: 2.5rem;
+  letter-spacing: 0.03rem;
+}
+
+#archives .year-block {
+  position: relative;
+}
+
+/* Year heading */
+#archives .year {
+  display: block;
+  position: relative;
+  height: 3rem;
+  line-height: 3rem;
+  font-size: 1.5rem;
+  padding-left: 6.5rem;
+  color: var(--color-base-content);
+}
+#archives .year::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background-color: var(--tl-color);
+  left: 77px;
+  top: 0;
+  bottom: 0;
+}
+#archives .year-block.first .year::before {
+  top: 1.5rem;
+}
+#archives .year::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  left: 73px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 3px solid var(--tl-node);
+  background-color: var(--tl-year-dot-bg);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+/* Post list */
+#archives ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+#archives ul li {
+  position: relative;
+  padding-left: 6.5rem;
+  height: var(--tl-row-h);
+  line-height: var(--tl-row-h);
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#archives ul li:nth-child(odd) {
+  background-image: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--tl-zebra) 8%,
+    var(--tl-zebra) 92%,
+    transparent 100%
+  );
+}
+
+#archives ul li::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background-color: var(--tl-color);
+  top: 0;
+  left: 77px;
+  height: calc(var(--tl-row-h) + 1px);
+}
+#archives ul li:last-child::before {
+  height: var(--tl-row-h);
+}
+#archives section:last-child ul li:last-child::before {
+  height: calc(var(--tl-row-h) / 2);
+}
+
+/* Day + month labels */
+#archives .day,
+#archives .month {
+  position: absolute;
+  top: 0;
+  line-height: var(--tl-row-h);
+}
+#archives .day {
+  left: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-base-content);
+}
+#archives .month {
+  left: 2.5rem;
+  font-size: 85%;
+  color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
+  text-transform: capitalize;
+}
+
+#archives a {
+  color: var(--color-primary);
+}
+#archives a:hover {
+  text-decoration: underline;
+}
+
+/* Filled circle on the timeline at the post row. */
+#archives ul li > a::before {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 75px;
+  background-color: var(--tl-node);
+  z-index: 1;
+}
+
+@media (max-width: 575.98px) {
+  #archives {
+    letter-spacing: 0;
+  }
+}
