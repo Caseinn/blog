@@ -801,12 +801,6 @@
   }
 }
 
-/* medium-zoom: sit above sidebar (z-40) and topbar (z-30) */
-.medium-zoom-overlay,
-.medium-zoom-image--opened {
-  z-index: 50 !important;
-}
-
 /* ---------- Custom search modal (Pagefind headless API) ---------- */
 /*
  * The site uses Pagefind's headless `pagefind.js` API and renders all
