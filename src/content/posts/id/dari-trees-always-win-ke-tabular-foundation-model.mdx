@@ -1,6 +1,6 @@
 ---
 title: 'Dari "Trees Always Win" ke Tabular Foundation Model'
-description: 'Bertahun-tahun tree-based models hampir selalu menang di data tabular. Ini cerita tentang kenapa — dan bagaimana tabular foundation model akhirnya mengubah itu.'
+  description: 'Kenapa trees selalu menang di data tabular — dan apa yang akhirnya berubah.'
 pubDate: 2026-05-09
 tags: [machine-learning, tabular-data, transformers, bayesian, deep-learning]
 categories: [Machine Learning]
@@ -17,9 +17,11 @@ import img5 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-
 import img6 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-foundation-model/tabpfn-v2-architecture-overview.webp';
 import img7 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-foundation-model/tabpfn-decision-boundary.webp';
 
-Kamu lagi baca tugas akhir kating. Atau lagi cek paper di internet. Atau lagi scroll code Kaggle competition. Kalau datanya berbentuk tabel, selalu ada satu nama yang muncul. **XGBoost.** Hampir selalu menang. Hampir selalu jadi baseline yang susah dikalahkan.
+Kamu scroll kode Kaggle. Baca tugas akhir kating. Cek paper di internet. Kalau datanya tabel, satu nama muncul di mana-mana: **XGBoost.**
 
-Deep learning? Untuk gambar, suara, teks: luar biasa. Tapi untuk data tabular, ceritanya berbeda.
+Baseline yang nggak ada yang mau hadapi. Hampir selalu menang. Kalau kalah pun? Biasanya ke sesama tree-based model.
+
+Deep learning memang luar biasa buat gambar, teks, suara. Tapi data tabular? Ceritanya beda.
 
 Ini bukan mitos. Ada paper [_"Why do tree-based models still outperform deep learning on typical tabular data?"_](https://papers.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf) yang menguji klaim ini secara serius: 45 dataset, berbagai model deep learning terbaru, dibandingkan head-to-head dengan XGBoost dan Random Forest. Hasilnya? **Tree-based models masih state-of-the-art**, bahkan kalau keunggulan kecepatan training-nya tidak ikut dihitung.
 

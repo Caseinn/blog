@@ -1,6 +1,6 @@
 ---
 title: 'From "Trees Always Win" to Tabular Foundation Models'
-description: 'For years, tree-based models almost always won on tabular data. This is the story of why — and how tabular foundation models finally changed that.'
+  description: 'Why trees always won on tabular data — and what finally changed that.'
 pubDate: 2026-05-09
 tags: [machine-learning, tabular-data, transformers, bayesian, deep-learning]
 categories: [Machine Learning]
@@ -17,9 +17,11 @@ import img5 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-
 import img6 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-foundation-model/tabpfn-v2-architecture-overview.webp';
 import img7 from '../../../assets/images/posts/dari-trees-always-win-ke-tabular-foundation-model/tabpfn-decision-boundary.webp';
 
-You're reading a senior's thesis. Or scrolling through papers online. Or digging into Kaggle competition code. If the data sits in a table, one name keeps showing up. **XGBoost.** Almost always wins. Almost always the baseline that's hard to beat.
+You're scrolling through Kaggle code. Reading a senior's thesis. Browsing papers online. If the data sits in a table, one name shows up everywhere: **XGBoost.**
 
-Deep learning? For images, audio, text: incredible. But for tabular data, the story is different.
+It's the baseline nobody wants to face. Almost always wins. And when it does lose? Usually to another tree-based model.
+
+Deep learning is incredible for images, text, audio. But tabular data? Different story.
 
 This isn't a myth. There's a paper, [_"Why do tree-based models still outperform deep learning on typical tabular data?"_](https://papers.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf), that tested this claim seriously: 45 datasets, various state-of-the-art deep learning models, compared head-to-head against XGBoost and Random Forest. The result? **Tree-based models are still state-of-the-art**, even before accounting for their training speed advantage.
 
