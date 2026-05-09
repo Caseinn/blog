@@ -204,11 +204,7 @@ export default defineConfig({
   },
 
   integrations: [
-    icon({
-      // Astro-Icon will tree-shake from @iconify-json/lucide so only the
-      // icons actually referenced make it into the build.
-      iconDir: 'src/icons',
-    }),
+    icon({}),
     // Expressive Code provides syntax highlighting (Shiki under the hood)
     // plus extra features: code-block frames + titles, copy button, line
     // markers, diffs, word wrap, collapsible sections.
