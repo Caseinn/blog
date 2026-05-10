@@ -1,6 +1,6 @@
 ---
 title: 'Dari "Trees Always Win" ke Tabular Foundation Model'
-description: 'Kenapa trees selalu menang di data tabular — dan apa yang akhirnya berubah.'
+description: 'Kenapa trees selalu menang di data tabular, dan apa yang akhirnya berubah.'
 pubDate: 2026-05-09
 tags: [machine-learning, tabular-data, transformers, bayesian, deep-learning]
 categories: [Machine Learning]
@@ -219,15 +219,15 @@ Yang berubah adalah pertanyaannya. Dulu: arsitektur apa yang bisa mengalahkan tr
 
 Ada perubahan yang lebih besar di balik ini. Selama puluhan tahun, kita mendesain algoritma ML secara eksplisit: tentukan arsitektur, pilih loss function, tune hyperparameter. TabPFN menunjukkan bahwa algoritma itu sendiri bisa dipelajari. Cukup definisikan seperti apa "dataset yang mungkin ada di dunia", dan biarkan model belajar menjadi algoritma terbaik untuk distribusi itu.
 
-Untuk praktisi, implikasinya cukup langsung. Kalau kamu bekerja dengan dataset kecil sampai menengah dan punya akses GPU, TabPFN layak dicoba sebelum langsung ke XGBoost. Bukan karena selalu lebih baik, tapi karena zero-shot, tidak perlu tuning, tidak perlu preprocessing khusus, dan hasilnya seringkali sudah sangat kompetitif. Error-nya juga berbeda dari trees, jadi kalau mau ensemble pun lebih mudah.
+Untuk praktisi, implikasinya cukup langsung. Kalau kamu bekerja dengan dataset kecil sampai menengah dan punya akses GPU, TabPFN layak dicoba sebelum langsung ke XGBoost. Bukan karena selalu lebih baik, tapi karena langsung bisa dipakai tanpa tuning, tidak perlu preprocessing khusus, dan hasilnya seringkali sudah sangat kompetitif. Error-nya juga berbeda dari trees, jadi kalau mau ensemble pun lebih mudah.
 
 Dan untuk saya yang masih ngulik ini di tugas akhir, yang paling berkesan bukan hasil benchmarknya. Tapi menyadari bahwa pertanyaan sederhana "kenapa trees selalu menang?" ternyata membuka ke cara yang sama sekali berbeda dalam memikirkan machine learning.
 
 ---
 
-1. _Why do tree-based models still outperform deep learning on typical tabular data?_ — Grinsztajn et al. (NeurIPS 2022)
-2. _Deep Neural Networks and Tabular Data: A Survey_ — Borisov et al. (IEEE TNNLS 2024)
-3. _Transformers Can Do Bayesian Inference_ — Müller et al. (ICLR 2022)
-4. _TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second_ — Hollmann et al. (ICLR 2023)
-5. _Accurate predictions on small data with a tabular foundation model_ — Hollmann et al. (Nature 2025)
-6. _TabPFN-2.5: Advancing the State of the Art in Tabular Foundation Models_ — Grinsztajn et al. (arXiv 2025)
+1. _Why do tree-based models still outperform deep learning on typical tabular data?_, Grinsztajn et al. (NeurIPS 2022)
+2. _Deep Neural Networks and Tabular Data: A Survey_, Borisov et al. (IEEE TNNLS 2024)
+3. _Transformers Can Do Bayesian Inference_, Müller et al. (ICLR 2022)
+4. _TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second_, Hollmann et al. (ICLR 2023)
+5. _Accurate predictions on small data with a tabular foundation model_, Hollmann et al. (Nature 2025)
+6. _TabPFN-2.5: Advancing the State of the Art in Tabular Foundation Models_, Grinsztajn et al. (arXiv 2025)
