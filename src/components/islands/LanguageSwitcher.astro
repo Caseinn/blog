@@ -37,7 +37,7 @@ const fallbackBase = stripLocale(Astro.url.pathname);
      switcher is just a static label \u2014 hide it entirely to avoid a
      dead-end menu. */
   otherLocales.length > 0 && (
-    <div class="dropdown dropdown-end">
+    <div class="dropdown dropdown-end dropdown-bottom" data-lang-dropdown>
       <button
         class="social"
         aria-haspopup="menu"
@@ -48,7 +48,7 @@ const fallbackBase = stripLocale(Astro.url.pathname);
       </button>
       <ul
         tabindex="0"
-        class="menu dropdown-content rounded-box border-base-300 bg-base-100 z-50 mt-2 w-44 border p-2 shadow-lg"
+        class="menu dropdown-content rounded-box border-base-300 bg-base-100 z-[100] mt-2 w-44 border p-2 shadow-lg"
         role="menu"
         data-lang-switcher
       >
@@ -86,4 +86,27 @@ const fallbackBase = stripLocale(Astro.url.pathname);
   }
   rewireLanguageLinks();
   document.addEventListener('astro:page-load', rewireLanguageLinks);
+
+  // Toggle dropdown on button click — daisyUI CSS dropdowns use focus,
+  // so clicking an already-focused button does nothing without this.
+  function initLangDropdown(dropdown: HTMLDivElement) {
+    const btn = dropdown.querySelector<HTMLButtonElement>('button');
+    if (!btn) return;
+    let wasFocused = false;
+
+    btn.addEventListener('mousedown', () => {
+      wasFocused = document.activeElement === btn;
+    });
+
+    btn.addEventListener('click', () => {
+      if (wasFocused) {
+        btn.blur();
+      }
+    });
+  }
+
+  document.querySelectorAll<HTMLDivElement>('[data-lang-dropdown]').forEach(initLangDropdown);
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLDivElement>('[data-lang-dropdown]').forEach(initLangDropdown);
+  });
 </script>
