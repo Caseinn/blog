@@ -205,10 +205,6 @@ export default defineConfig({
 
   integrations: [
     icon({}),
-    // Expressive Code provides syntax highlighting (Shiki under the hood)
-    // plus extra features: code-block frames + titles, copy button, line
-    // markers, diffs, word wrap, collapsible sections.
-    // https://expressive-code.com/
     expressiveCode({
       themes: ['github-light', 'github-dark-dimmed'],
       // Bind the active theme to our `<html data-theme>` attribute instead
