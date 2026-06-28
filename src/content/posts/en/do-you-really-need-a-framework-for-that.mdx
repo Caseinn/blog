@@ -22,7 +22,7 @@ That's when I stopped. And finally asked myself: _"if all I need is the rice, wh
 
 The answer comes back to a basic principle: send the browser only what it actually needs. Nothing more.
 
-Sounds simple. But in reality, the frameworks we use most — Next.js, Nuxt, SvelteKit, and so on — don't work that way. They send everything — the runtime, the router, the hydration logic — even for a page that's just text.
+Sounds simple. But look at the frameworks we use most — Next.js, Nuxt, SvelteKit — to build a blog or a landing page. These frameworks are genuinely great. But for a page that's just text and images, features like server components, routing, hydration, bundling... most of them go unused. You still end up managing complex architecture for something simple.
 
 There's a different approach. The concept is called [islands architecture](https://jasonformat.com/islands-architecture/): most of the page stays as plain HTML. Only the parts that actually need interaction — a comment section, a search form — get JavaScript. The rest? Leave it alone.
 
