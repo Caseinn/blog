@@ -12,7 +12,7 @@ Jadi gini ceritanya.
 
 Dulu saya pake Next.js buat semua. Blog. Portfolio. Landing page. Pokoknya tiap ada ide website, tangan langsung ngetik `npx create-next-app`.
 
-Suatu hari saya sadar: ini kayak beli nasi goreng tapi dapet sekalian dapurnya. Saya cuma butuh nasinya — konten. Tapi yang ikut: runtime, routing, hydration, konfigurasi build, sampai berbagai abstraksi aplikasi yang sebenarnya belum tentu saya butuhkan. Semua itu buat halaman yang isinya cuma teks dan gambar.
+Suatu hari saya sadar: ini kayak beli nasi goreng tapi dapet sekalian dapurnya. Saya cuma butuh nasinya — konten. Tapi yang ikut: runtime, routing, hydration, konfigurasi build, sampai berbagai abstraksi aplikasi yang sebenarnya belum tentu saya butuhin. Semua itu buat halaman yang isinya cuma teks dan gambar.
 
 Di situlah saya berhenti. Dan akhirnya nanya ke diri sendiri: _"kalau yang gue butuh cuma nasi, ngapain beli dapur?"_
 
@@ -26,7 +26,7 @@ Kedengarannya simpel. Tapi lihat framework yang paling sering kita pake — Next
 
 Ada pendekatan yang beda. Konsepnya disebut [islands architecture](https://jasonformat.com/islands-architecture/): sebagian besar halaman dibiarin HTML statis. Cuma bagian yang beneran butuh interaksi — kolom komentar, form search — yang dikasih JavaScript. Sisanya? Nggak usah.
 
-Saya udah nyoba dan ternyata enak aja — ini bukan sekadar teori. Blog ini pake pendekatan itu, detailnya saya bahas di [post sebelumnya](/blog/astro-itu-apa-sih). Hasilnya langsung kerasa: kerumitan teknis hampir nggak ada, fokus saya balik ke nulis. Nggak ada lagi drama config atau dependency berlapis.
+Saya udah nyoba dan ternyata enak aja — ini bukan sekadar teori. Blog ini pake pendekatan itu. Detailnya saya bahas di [post sebelumnya](/blog/astro-itu-apa-sih). Hasilnya langsung kerasa: kerumitan teknis hampir nggak ada, fokus saya balik ke nulis. Nggak ada lagi drama config atau dependency berlapis.
 
 Tapi justru dari sini muncul pertanyaan yang lebih menarik: _kenapa sih kita selalu loncat ke framework dulu?_ Padahal prinsipnya sesimpel itu?
 
