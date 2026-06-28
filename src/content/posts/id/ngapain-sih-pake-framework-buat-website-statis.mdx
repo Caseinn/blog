@@ -1,0 +1,97 @@
+---
+title: 'Ngapain Sih Pake Framework Buat Website Statis?'
+description: 'Bukan soal framework mana yang terbaik. Ini soal: emang perlu?'
+pubDate: 2026-06-28
+tags: [web-development, static-site, frontend, framework]
+categories: [Web Development]
+translationKey: framework-static-website
+toc: true
+---
+
+Jadi gini ceritanya.
+
+Dulu saya pake Next.js buat semua. Blog. Portfolio. Landing page. Pokoknya tiap ada ide website, tangan langsung ngetik `npx create-next-app`.
+
+Suatu hari saya sadar: ini kayak beli nasi goreng tapi dapet sekalian dapurnya. Saya cuma butuh nasinya — konten. Tapi yang ikut: runtime, router, webpack, state management, hydration. Semua itu buat halaman yang isinya cuma teks dan gambar.
+
+Di situlah saya berhenti. Dan akhirnya nanya ke diri sendiri: _"kalau yang gue butuh cuma nasi, ngapain beli dapur?"_
+
+---
+
+## Ternyata Jawabannya Simpel
+
+Jawabannya balik ke prinsip dasar: kirim ke browser cuma apa yang dibutuhkan. Nggak lebih.
+
+Kedengarannya simpel. Tapi realitanya, mayoritas framework nggak bekerja kayak gitu. Mereka ngirim semuanya — runtime, router, hydration logic — bahkan untuk halaman yang isinya cuma teks.
+
+Ada pendekatan yang beda. Konsepnya disebut [islands architecture](https://jasonformat.com/islands-architecture/): sebagian besar halaman dibiarin HTML statis. Cuma bagian yang beneran butuh interaksi — kolom komentar, form search — yang dikasih JavaScript. Sisanya? Nggak usah.
+
+Saya udah nyoba dan ternyata enak aja. Blog ini pake pendekatan itu, dan efek sampingnya kerasa banget: kerumitan teknis hampir nggak ada, fokus saya balik ke nulis. Nggak ada lagi drama config atau dependency berlapis.
+
+Tapi justru dari sini muncul pertanyaan yang lebih menarik: _kenapa sih kita selalu loncat ke framework dulu?_ Padahal prinsipnya sesimpel itu?
+
+---
+
+## Kenapa Refleks Pertama Selalu Framework?
+
+Kenapa saya — dan mungkin kamu juga — otomatis ngetik `npx create-...` begitu dapat ide bikin website?
+
+Ada beberapa alasan. Dan mayoritas bukan alasan teknis.
+
+**Tutorial dan bootcamp ngajarin framework dari hari pertama.** `create-react-app` diketik sebelum paham DOM. Component diajarin sebelum ngerti HTML form. Ekosistem edukasi frontend sekarang udah ngejadiin framework sebagai starting point, bukan alat yang dipakai cuma kalau butuh.
+
+**FOMO.** Ada ketakutan halus: kalau cuma pakai HTML, nanti dinilai "nggak profesional". Nggak pake framework = ketinggalan jaman. Padahal nggak ada yang ngomong gitu. Itu suara di kepala sendiri.
+
+**AI juga begitu.** Entah kenapa, tiap minta AI bikin website, jawaban pertamanya hampir selalu `npx create-next-app`, `npm create vite`, atau framework modern lain. Bahkan pas kita cuma minta landing page 1 halaman. Minta bikin portfolio? `create-next-app`. Minta bikin company profile? `create-next-app`. Lama-lama ini jadi kayak konfirmasi diam-diam: kalau AI aja langsung loncat ke framework, ya udah, pasti itu yang bener.
+
+Padahal AI cuma merefleksikan data training-nya. Tutorial, dokumentasi, blog post, kode di GitHub — mayoritas ngajarin framework-first. AI nggak "memilih" framework karena itu solusi terbaik. Dia "memilih" karena itu yang paling sering muncul di data yang dia pelajari.
+
+Ketiga alasan ini — tutorial, FOMO, dan AI — semuanya valid. Saya juga ngalamin. Tapi ada satu pertanyaan yang jarang ditanyain: _kalau project-nya statis semua, apakah alasan-alasan ini masih cukup?_
+
+---
+
+## Bukan Berarti Framework Itu Jahat
+
+Saya nggak bakal bilang framework itu buruk. Karena emang nggak.
+
+Kamu bikin dashboard admin yang tiap halamannya penuh chart interaktif, tabel yang bisa di-filter, form yang saling dependent? Pake framework. Next.js atau SvelteKit masuk akal buat itu.
+
+Kamu bikin aplikasi SaaS dengan real-time update, state management kompleks, dan autentikasi? Framework pilihan yang waras.
+
+Tapi kalau kamu bikin:
+
+Blog pribadi. Portfolio. Landing page. Dokumentasi. Company profile.
+
+Pertanyaan "framework apa yang harus gue pake?" mungkin bukan pertanyaan yang tepat. Yang lebih baik: _"emang perlu framework?"_
+
+Dan kalau jawabannya "nggak", itu bukan kabar buruk. HTML dan CSS sekarang udah sangat powerful. Flexbox. Grid. Custom properties. Container queries. Dulu kita butuh framework buat layout yang kompleks — sekarang browser udah bisa sendiri.
+
+Tapi kalau kamu tetep pengen kenyamanan nulis component — dan saya ngerti banget itu — ada kok yang ngasih dua-duanya: enaknya component system, outputnya HTML semua. Saya bahas yang saya pake sehari-hari di [post sebelumnya](/blog/id/astro-itu-apa-sih).
+
+---
+
+## Yang Berubah Itu Cara Berpikir
+
+Ada satu hal yang susah dijelasin sebelum kamu nyoba sendiri: begitu kamu lepas dari framework, otak kamu jadi lebih tenang.
+
+Bukan karena performa halamannya lebih cepet — meskipun itu juga bener. Bukan karena deploy-nya lebih simpel — meskipun itu juga bener.
+
+Tapi karena fokus kamu bergeser.
+
+Di mode framework, otak kamu sibuk: "Gimana cara implementasi ini pake Next.js?" "Komponen apa yang harus gue bikin?" "State management-nya pake apa?" Padahal yang mau kamu lakukan cuma satu: nulis konten.
+
+Di mode tanpa framework, pertanyaannya berubah: "Apa yang gue pengen sampaikan?"
+
+Itu perbedaan yang besar. Bukan soal teknologi. Soal postur mental.
+
+Waktu nulis blog ini, setelah pake cara itu, saya ngerasa fokus natural bergeser dari arsitektur ke tulisan. Bukan karena yang dipake canggih — tapi karena nggak ada lagi lapisan-lapisan yang nggak perlu.
+
+Bedanya cuma satu: di satu sisi lo sibuk sama framework, di sisi lain lo sibuk sama konten. That's it.
+
+Caranya? Terserah. Mau pake static site generator boleh. HTML polos juga boleh. Yang penting lo sadar ada jalan selain `npx create-next-app`.
+
+---
+
+Intinya gini: sebelum ngetik `npx create-...`, tanya dulu ke diri sendiri — _"halaman ini beneran butuh semua itu?"_
+
+Kadang jawabannya: nggak. Dan itu bukan kabar buruk. Itu kabar baik.
