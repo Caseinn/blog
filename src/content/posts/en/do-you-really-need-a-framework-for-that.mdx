@@ -22,11 +22,11 @@ That's when I stopped. And finally asked myself: _"if all I need is the rice, wh
 
 The answer comes back to a basic principle: send the browser only what it actually needs. Nothing more.
 
-Sounds simple. But in reality, most frameworks don't work that way. They send everything — the runtime, the router, the hydration logic — even for a page that's just text.
+Sounds simple. But in reality, the frameworks we use most — Next.js, Nuxt, SvelteKit, and so on — don't work that way. They send everything — the runtime, the router, the hydration logic — even for a page that's just text.
 
 There's a different approach. The concept is called [islands architecture](https://jasonformat.com/islands-architecture/): most of the page stays as plain HTML. Only the parts that actually need interaction — a comment section, a search form — get JavaScript. The rest? Leave it alone.
 
-I've tried it and, honestly, it's pretty nice. This blog uses that approach, and the side effect hit me hard: the technical complexity is almost gone, and my focus shifted back to writing. No more config drama or endless layers of dependencies.
+I've tried it and, honestly, it's pretty nice. This blog uses that approach — I covered the details in a [previous post](/en/blog/what-is-astro). The impact was immediate: the technical complexity is almost gone, and my focus shifted back to writing. No more config drama or endless layers of dependencies.
 
 But this raises a more interesting question: _why do we always jump to a framework first?_ When the principle is that simple?
 
@@ -58,9 +58,9 @@ An admin dashboard full of interactive charts? A SaaS app with real-time updates
 
 But if you're building a personal blog, a portfolio, a landing page, documentation, a company profile... the question isn't "which framework," it's _"do I even need one?"_
 
-And if the answer is no, that's not bad news. HTML and CSS are far more capable now — Flexbox, Grid, container queries. Browsers can handle layouts that used to require a framework.
+And if the answer is no, that's not bad news.
 
-But if you still want the comfort of writing components — and I totally get that — there are options that give you both. I covered one of them in a [previous post](/en/blog/what-is-astro).
+But what if you still want the comfort of writing components? I totally get that. There are options that give you both: the ease of a component system, with plain HTML as the output.
 
 ---
 
@@ -78,7 +78,7 @@ Once you let go of that mindset, the question changes. It's no longer "how do I 
 
 That's a huge difference. It's not about technology. It's about mental posture.
 
-While writing this blog, after adopting that approach, I felt my focus naturally shift from architecture to writing. Not because what I was using was fancy — but because there were no more unnecessary layers demanding my attention.
+While writing this blog, after adopting that approach I mentioned, I felt my focus naturally shift from architecture to writing. Not because what I was using was fancy — but because there were no more unnecessary layers demanding my attention.
 
 How? Up to you. What matters is realizing there's a path besides `npx create-next-app`.
 
@@ -87,3 +87,7 @@ How? Up to you. What matters is realizing there's a path besides `npx create-nex
 Here's the bottom line: before you type `npx create-...`, ask yourself — _"does this page really need all of that?"_
 
 Sometimes the answer is: no. And that's not bad news. That's good news.
+
+---
+
+Try it. Build one page with just HTML + CSS. No `npx`. No `node_modules`. See how it feels.
