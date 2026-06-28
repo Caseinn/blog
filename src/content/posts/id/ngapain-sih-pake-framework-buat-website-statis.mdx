@@ -22,11 +22,11 @@ Di situlah saya berhenti. Dan akhirnya nanya ke diri sendiri: _"kalau yang gue b
 
 Jawabannya balik ke prinsip dasar: kirim ke browser cuma apa yang dibutuhkan. Nggak lebih.
 
-Kedengarannya simpel. Tapi lihat framework yang paling sering kita pake — Next.js, Nuxt, SvelteKit — buat bikin blog atau landing page. Framework-framework itu emang hebat. Tapi buat halaman yang isinya cuma teks dan gambar, fitur kayak server components, routing, hydration, bundling... kebanyakan nggak kepake. Lo tetep ngurusin arsitektur yang kompleks buat sesuatu yang sederhana.
+Kedengarannya simpel. Tapi lihat framework yang paling sering kita pake — Next.js, Nuxt, SvelteKit — buat bikin blog atau landing page. Framework-framework itu emang hebat. Tapi buat halaman yang isinya cuma teks dan gambar, banyak kemampuan yang mereka tawarkan — server components, client-side routing, hydration, data fetching yang kompleks — sering kali nggak benar-benar dibutuhkan. Lo tetep ngurusin arsitektur yang kompleks buat sesuatu yang sederhana.
 
 Ada pendekatan yang beda. Konsepnya disebut [islands architecture](https://jasonformat.com/islands-architecture/): sebagian besar halaman dibiarin HTML statis. Cuma bagian yang beneran butuh interaksi — kolom komentar, form search — yang dikasih JavaScript. Sisanya? Nggak usah.
 
-Saya udah nyoba dan ternyata enak aja. Blog ini pake pendekatan itu — detailnya saya bahas di [post sebelumnya](/blog/astro-itu-apa-sih). Hasilnya langsung kerasa: kerumitan teknis hampir nggak ada, fokus saya balik ke nulis. Nggak ada lagi drama config atau dependency berlapis.
+Saya udah nyoba dan ternyata enak aja — ini bukan sekadar teori. Blog ini pake pendekatan itu, detailnya saya bahas di [post sebelumnya](/blog/astro-itu-apa-sih). Hasilnya langsung kerasa: kerumitan teknis hampir nggak ada, fokus saya balik ke nulis. Nggak ada lagi drama config atau dependency berlapis.
 
 Tapi justru dari sini muncul pertanyaan yang lebih menarik: _kenapa sih kita selalu loncat ke framework dulu?_ Padahal prinsipnya sesimpel itu?
 
@@ -42,9 +42,9 @@ Ada beberapa alasan. Dan mayoritas bukan alasan teknis.
 
 **FOMO.** Ada ketakutan halus: kalau cuma pakai HTML, nanti dinilai "nggak profesional". Nggak pake framework = ketinggalan jaman. Padahal nggak ada yang ngomong gitu. Itu suara di kepala sendiri.
 
-**AI juga begitu.** Entah kenapa, tiap minta AI bikin website, jawaban pertamanya hampir selalu `npx create-next-app`, `npm create vite`, atau framework modern lain. Bahkan pas kita cuma minta landing page 1 halaman. Minta bikin portfolio? `create-next-app`. Minta bikin company profile? `create-next-app`. Lama-lama ini jadi kayak konfirmasi diam-diam: kalau AI aja langsung loncat ke framework, ya udah, pasti itu yang bener.
+**AI juga begitu.** Coba minta AI bikin website. Jawaban pertamanya hampir selalu `npx create-next-app`, `npm create vite`, atau framework modern lain — bahkan pas kita cuma minta landing page 1 halaman.
 
-Padahal AI cuma merefleksikan data training-nya. Tutorial, dokumentasi, blog post, kode di GitHub — mayoritas ngajarin framework-first. AI nggak "memilih" framework karena itu solusi terbaik. Dia "memilih" karena itu yang paling sering muncul di data yang dia pelajari.
+Ini bukan salah AI. AI cuma menyarankan solusi yang paling sering muncul di dokumentasi, tutorial, dan kode open-source. Ekosistem web sekarang memang didominasi framework — wajar kalau rekomendasinya juga framework-first. Tapi itu bukan berarti selalu solusi terbaik untuk kasus lo.
 
 Ketiga alasan ini — tutorial, FOMO, dan AI — semuanya valid. Saya juga ngalamin. Tapi ada satu pertanyaan yang jarang ditanyain: _kalau project-nya statis semua, apakah alasan-alasan ini masih cukup?_
 
@@ -62,23 +62,23 @@ Dan kalau jawabannya "nggak", itu bukan kabar buruk.
 
 Tapi gimana kalau kamu tetep pengen kenyamanan nulis component? Saya ngerti banget itu. Ada kok yang ngasih dua-duanya: enaknya component system, outputnya HTML semua.
 
+Intinya: jangan mulai dari framework. Mulai dari kebutuhan. Baru pilih alatnya.
+
 ---
 
 ## Yang Berubah Itu Cara Berpikir
 
-Ada satu hal yang susah dijelasin sebelum kamu nyoba sendiri: begitu kamu berhenti mikirin framework, otak kamu jadi lebih tenang.
+Begitu kamu berhenti mikirin framework, otak kamu jadi lebih tenang.
 
-Bukan karena performa halamannya lebih cepet — meskipun itu juga bener. Bukan karena deploy-nya lebih simpel — meskipun itu juga bener.
+Bukan karena performa atau deploy lebih cepet — meskipun iya. Tapi karena fokus kamu bergeser.
 
-Tapi karena fokus kamu bergeser.
+Selama ini otak kamu sibuk: "Gimana cara implementasi?" "Komponen apa?" "State management pake apa?" Padahal yang mau kamu lakukan cuma satu: nulis konten.
 
-Selama ini otak kamu sibuk: "Gimana cara implementasi ini pake Next.js?" "Komponen apa yang harus gue bikin?" "State management-nya pake apa?" Padahal yang mau kamu lakukan cuma satu: nulis konten.
-
-Begitu kamu lepas dari pola pikir itu, pertanyaannya berubah. Bukan lagi "gimana caranya," tapi "apa yang gue pengen sampaikan?"
+Lepas dari pola pikir itu, pertanyaannya berubah. Bukan lagi "gimana caranya," tapi "apa yang gue pengen sampaikan?"
 
 Itu perbedaan yang besar. Bukan soal teknologi. Soal postur mental.
 
-Waktu nulis blog ini, setelah pake cara tadi, saya ngerasa fokus natural bergeser dari arsitektur ke tulisan. Bukan karena yang dipake canggih — tapi karena nggak ada lagi lapisan-lapisan yang nggak perlu.
+Waktu nulis blog ini, setelah pake pendekatan tadi, saya ngerasain sendiri: fokus bergeser dari arsitektur ke tulisan. Bukan karena yang dipake canggih — tapi karena nggak ada lagi lapisan yang nggak perlu.
 
 Caranya? Terserah. Yang penting lo sadar ada jalan selain `npx create-next-app`.
 
