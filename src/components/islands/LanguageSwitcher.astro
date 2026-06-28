@@ -88,19 +88,23 @@ const fallbackBase = stripLocale(Astro.url.pathname);
   document.addEventListener('astro:page-load', rewireLanguageLinks);
 
   // Toggle dropdown on button click — daisyUI CSS dropdowns use focus,
-  // so clicking an already-focused button does nothing without this.
+  // which is unreliable on touch devices. Use pointerdown (works for both
+  // mouse and touch) to track focus state, then toggle on click.
   function initLangDropdown(dropdown: HTMLDivElement) {
     const btn = dropdown.querySelector<HTMLButtonElement>('button');
     if (!btn) return;
     let wasFocused = false;
 
-    btn.addEventListener('mousedown', () => {
+    btn.addEventListener('pointerdown', () => {
       wasFocused = document.activeElement === btn;
     });
 
     btn.addEventListener('click', () => {
       if (wasFocused) {
         btn.blur();
+      } else {
+        // Ensure the button gets focus on touch devices
+        btn.focus();
       }
     });
   }
