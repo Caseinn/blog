@@ -12,7 +12,7 @@ So here's the story.
 
 I used to use Next.js for everything. Blog. Portfolio. Landing page. Every time I had a website idea, my hands would just type `npx create-next-app`.
 
-One day it hit me: it's like ordering fried rice and getting the entire kitchen. All I needed was the rice — the content. But what came with it: a runtime, a router, webpack, state management, hydration. All of that for a page that's just text and images.
+One day it hit me: it's like ordering fried rice and getting the entire kitchen. All I needed was the rice — the content. But what came with it: a runtime, routing, hydration, build configuration, plus layers of application abstractions I didn't actually need. All of that for a page that's just text and images.
 
 That's when I stopped. And finally asked myself: _"if all I need is the rice, why am I buying the kitchen?"_
 
@@ -22,7 +22,7 @@ That's when I stopped. And finally asked myself: _"if all I need is the rice, wh
 
 The answer comes back to a basic principle: send the browser only what it actually needs. Nothing more.
 
-Sounds simple. But look at the frameworks we use most — Next.js, Nuxt, SvelteKit — to build a blog or a landing page. These frameworks are genuinely great. But for a page that's just text and images, many of the capabilities they offer — server components, client-side routing, hydration, complex data fetching — often aren't really needed. You still end up managing complex architecture for something simple.
+Sounds simple. But look at the frameworks we use most — Next.js, Nuxt, SvelteKit — to build a blog or a landing page. These frameworks are genuinely great. But for a page that's just text and images, many of the capabilities they offer — server components, client-side routing, hydration, complex data fetching — often aren't really needed. The complexity didn't come from the website. It came from the tool I chose.
 
 There's a different approach. The concept is called [islands architecture](https://jasonformat.com/islands-architecture/): most of the page stays as plain HTML. Only the parts that actually need interaction — a comment section, a search form — get JavaScript. The rest? Leave it alone.
 
@@ -84,10 +84,8 @@ How? Up to you. What matters is realizing there's a path besides `npx create-nex
 
 ---
 
-Here's the bottom line: before you type `npx create-...`, ask yourself — _"does this page really need all of that?"_
+Next time your hands automatically type `npx create-next-app`, stop for a second.
 
-Sometimes the answer is: no. And that's not bad news. That's good news.
+Ask yourself:
 
----
-
-Try it. Build one page with just HTML + CSS. No `npx`. No `node_modules`. See how it feels.
+_"Am I buying the rice... or the whole kitchen?"_

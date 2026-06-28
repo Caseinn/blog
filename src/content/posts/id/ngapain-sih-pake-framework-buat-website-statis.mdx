@@ -12,7 +12,7 @@ Jadi gini ceritanya.
 
 Dulu saya pake Next.js buat semua. Blog. Portfolio. Landing page. Pokoknya tiap ada ide website, tangan langsung ngetik `npx create-next-app`.
 
-Suatu hari saya sadar: ini kayak beli nasi goreng tapi dapet sekalian dapurnya. Saya cuma butuh nasinya — konten. Tapi yang ikut: runtime, router, webpack, state management, hydration. Semua itu buat halaman yang isinya cuma teks dan gambar.
+Suatu hari saya sadar: ini kayak beli nasi goreng tapi dapet sekalian dapurnya. Saya cuma butuh nasinya — konten. Tapi yang ikut: runtime, routing, hydration, konfigurasi build, sampai berbagai abstraksi aplikasi yang sebenarnya belum tentu saya butuhkan. Semua itu buat halaman yang isinya cuma teks dan gambar.
 
 Di situlah saya berhenti. Dan akhirnya nanya ke diri sendiri: _"kalau yang gue butuh cuma nasi, ngapain beli dapur?"_
 
@@ -22,7 +22,7 @@ Di situlah saya berhenti. Dan akhirnya nanya ke diri sendiri: _"kalau yang gue b
 
 Jawabannya balik ke prinsip dasar: kirim ke browser cuma apa yang dibutuhkan. Nggak lebih.
 
-Kedengarannya simpel. Tapi lihat framework yang paling sering kita pake — Next.js, Nuxt, SvelteKit — buat bikin blog atau landing page. Framework-framework itu emang hebat. Tapi buat halaman yang isinya cuma teks dan gambar, banyak kemampuan yang mereka tawarkan — server components, client-side routing, hydration, data fetching yang kompleks — sering kali nggak benar-benar dibutuhkan. Lo tetep ngurusin arsitektur yang kompleks buat sesuatu yang sederhana.
+Kedengarannya simpel. Tapi lihat framework yang paling sering kita pake — Next.js, Nuxt, SvelteKit — buat bikin blog atau landing page. Framework-framework itu emang hebat. Tapi buat halaman yang isinya cuma teks dan gambar, banyak kemampuan yang mereka tawarkan — server components, client-side routing, hydration, data fetching yang kompleks — sering kali nggak benar-benar dibutuhkan. Kompleksitasnya bukan datang dari websitenya, tapi dari alat yang saya pilih.
 
 Ada pendekatan yang beda. Konsepnya disebut [islands architecture](https://jasonformat.com/islands-architecture/): sebagian besar halaman dibiarin HTML statis. Cuma bagian yang beneran butuh interaksi — kolom komentar, form search — yang dikasih JavaScript. Sisanya? Nggak usah.
 
@@ -84,10 +84,8 @@ Caranya? Terserah. Yang penting lo sadar ada jalan selain `npx create-next-app`.
 
 ---
 
-Intinya gini: sebelum ngetik `npx create-...`, tanya dulu ke diri sendiri — _"halaman ini beneran butuh semua itu?"_
+Besok, kalau tangan lo otomatis ngetik `npx create-next-app`, berhenti sebentar.
 
-Kadang jawabannya: nggak. Dan itu bukan kabar buruk. Itu kabar baik.
+Tanya ke diri sendiri:
 
----
-
-Coba deh. Bikin satu halaman pake HTML + CSS doang. Nggak ada `npx`. Nggak ada `node_modules`. Lihat apa yang lo rasain.
+_"Gue lagi beli nasi... atau beli dapur?"_
