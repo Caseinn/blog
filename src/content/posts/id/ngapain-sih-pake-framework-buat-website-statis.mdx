@@ -22,7 +22,7 @@ Di situlah saya berhenti. Dan akhirnya nanya ke diri sendiri: _"kalau yang gue b
 
 Jawabannya balik ke prinsip dasar: kirim ke browser cuma apa yang dibutuhkan. Nggak lebih.
 
-Kedengarannya simpel. Tapi lihat framework yang paling sering kita pake — Next.js, Nuxt, SvelteKit — buat bikin blog atau landing page. Framework-framework itu emang hebat. Tapi buat halaman yang isinya cuma teks dan gambar, banyak kemampuan yang mereka tawarkan — server components, client-side routing, hydration, data fetching yang kompleks — sering kali nggak benar-benar dibutuhkan. Kompleksitasnya bukan datang dari websitenya, tapi dari alat yang saya pilih.
+Kedengarannya simpel. Tapi lihat framework yang paling sering kita pake — Next.js, Nuxt, SvelteKit — buat bikin blog atau landing page. Framework-framework itu emang hebat. Tapi buat halaman yang isinya cuma teks dan gambar, banyak kemampuan yang mereka tawarkan — routing tingkat aplikasi, berbagai strategi rendering, hydration, sampai pola data fetching yang lebih kompleks — sering kali nggak benar-benar dibutuhkan. Kompleksitasnya bukan datang dari websitenya, tapi dari alat yang saya pilih.
 
 Ada pendekatan yang beda. Konsepnya disebut [islands architecture](https://jasonformat.com/islands-architecture/): sebagian besar halaman dibiarin HTML statis. Cuma bagian yang beneran butuh interaksi — kolom komentar, form search — yang dikasih JavaScript. Sisanya? Nggak usah.
 
@@ -44,7 +44,7 @@ Ada beberapa alasan. Dan mayoritas bukan alasan teknis.
 
 **AI juga begitu.** Coba minta AI bikin website. Jawaban pertamanya hampir selalu `npx create-next-app`, `npm create vite`, atau framework modern lain — bahkan pas kita cuma minta landing page 1 halaman.
 
-Ini bukan salah AI. AI cuma menyarankan solusi yang paling sering muncul di dokumentasi, tutorial, dan kode open-source. Ekosistem web sekarang memang didominasi framework — wajar kalau rekomendasinya juga framework-first. Tapi itu bukan berarti selalu solusi terbaik untuk kasus lo.
+Ini bukan salah AI. AI cuma menyarankan solusi yang paling sering muncul di dokumentasi, tutorial, repository open-source, dan contoh proyek yang jadi data latihnya. Ekosistem web sekarang memang didominasi framework — wajar kalau rekomendasinya juga framework-first. Tapi itu bukan berarti selalu solusi terbaik untuk kasus lo.
 
 Ketiga alasan ini — tutorial, FOMO, dan AI — semuanya valid. Saya juga ngalamin. Tapi ada satu pertanyaan yang jarang ditanyain: _kalau project-nya statis semua, apakah alasan-alasan ini masih cukup?_
 
@@ -54,7 +54,7 @@ Ketiga alasan ini — tutorial, FOMO, dan AI — semuanya valid. Saya juga ngala
 
 Saya nggak bakal bilang framework itu buruk. Karena emang nggak.
 
-Dashboard admin penuh chart interaktif? Aplikasi SaaS dengan real-time update? Di situ framework memang tepat. Nggak ada debat.
+Dashboard admin penuh chart interaktif? Aplikasi SaaS dengan real-time update? Di situ framework memang tepat. Nggak ada debat. Begitu kebutuhan mulai mengarah ke autentikasi, dashboard interaktif, routing yang kompleks, atau state yang saling terhubung — di situlah framework mulai menunjukkan kekuatannya.
 
 Tapi kalau kamu bikin blog pribadi, portfolio, landing page, dokumentasi, company profile... pertanyaannya bukan "framework apa," tapi _"emang perlu?"_
 

@@ -22,7 +22,7 @@ That's when I stopped. And finally asked myself: _"if all I need is the rice, wh
 
 The answer comes back to a basic principle: send the browser only what it actually needs. Nothing more.
 
-Sounds simple. But look at the frameworks we use most — Next.js, Nuxt, SvelteKit — to build a blog or a landing page. These frameworks are genuinely great. But for a page that's just text and images, many of the capabilities they offer — server components, client-side routing, hydration, complex data fetching — often aren't really needed. The complexity didn't come from the website. It came from the tool I chose.
+Sounds simple. But look at the frameworks we use most — Next.js, Nuxt, SvelteKit — to build a blog or a landing page. These frameworks are genuinely great. But for a page that's just text and images, many of the capabilities they offer — app-level routing, various rendering strategies, hydration, more complex data fetching patterns — often aren't really needed. The complexity didn't come from the website. It came from the tool I chose.
 
 There's a different approach. The concept is called [islands architecture](https://jasonformat.com/islands-architecture/): most of the page stays as plain HTML. Only the parts that actually need interaction — a comment section, a search form — get JavaScript. The rest? Leave it alone.
 
@@ -44,7 +44,7 @@ There are a few reasons. And most of them aren't technical.
 
 **AI does the same thing.** Ask AI to build a website. Its first answer is almost always `npx create-next-app`, `npm create vite`, or some other modern framework — even when you just want a one-page landing page.
 
-This isn't the AI's fault. AI suggests solutions that appear most often in documentation, tutorials, and open-source code. The web ecosystem today is dominated by frameworks — it makes sense that recommendations are framework-first too. But that doesn't mean it's always the best solution for your case.
+This isn't the AI's fault. AI suggests solutions that appear most often in documentation, tutorials, open-source repositories, and the example projects in its training data. The web ecosystem today is dominated by frameworks — it makes sense that recommendations are framework-first too. But that doesn't mean it's always the best solution for your case.
 
 These three reasons — tutorials, FOMO, and AI — are all valid. I've been there too. But there's one question nobody seems to ask: _if the project is entirely static, are these reasons still good enough?_
 
@@ -54,7 +54,7 @@ These three reasons — tutorials, FOMO, and AI — are all valid. I've been the
 
 I'm not going to say frameworks are bad. Because they're not.
 
-An admin dashboard full of interactive charts? A SaaS app with real-time updates? Frameworks are the right fit there. No argument.
+An admin dashboard full of interactive charts? A SaaS app with real-time updates? Frameworks are the right fit there. No argument. When your needs start including authentication, interactive dashboards, complex routing, or deeply interconnected state — that's where frameworks show their strength.
 
 But if you're building a personal blog, a portfolio, a landing page, documentation, a company profile... the question isn't "which framework," it's _"do I even need one?"_
 
