@@ -12,7 +12,7 @@ So here's the story.
 
 I used to use Next.js for everything. Blog. Portfolio. Landing page. Every time I had a website idea, my hands would just type `npx create-next-app`.
 
-One day it hit me: it's like ordering fried rice and getting the entire kitchen. All I needed was the rice — the content. But what came with it: a runtime, routing, hydration, build configuration, along with layers of application abstractions I didn't actually need. All of that for a page that's just text and images.
+One day it hit me: it's like ordering fried rice and getting the entire kitchen. All I needed at the time was a website with content — the rice. But I ended up carrying concepts like app-level routing, hydration, rendering strategies, and data fetching patterns I didn't actually need. The kitchen. All of that for a page that's just text and images.
 
 That's when I stopped. And finally asked myself: _"if all I need is the rice, why am I buying the kitchen?"_
 
@@ -24,7 +24,7 @@ The answer comes back to a basic principle: send the browser only what it actual
 
 Sounds simple. But look at the frameworks we use most — Next.js, Nuxt, SvelteKit — to build a blog or a landing page. These frameworks are genuinely great. But for a page that's just text and images, many of the capabilities they offer — app-level routing, various rendering strategies, hydration, more complex data fetching patterns — often aren't really needed. The complexity didn't come from the website. It came from the tool I chose.
 
-There's a different approach. The concept is called [islands architecture](https://jasonformat.com/islands-architecture/): most of the page stays as plain HTML. Only the parts that actually need interaction — a comment section, a search form — get JavaScript. The rest? Leave it alone.
+There's a different approach. The concept is called [islands architecture](https://jasonformat.com/islands-architecture/): most of the page stays as plain HTML. Only the parts that actually need interaction — a comment section, a search form — get JavaScript. The rest? Leave it alone. The browser doesn't need to download JavaScript for the whole page — just the parts that are actually interactive.
 
 I've tried it and, honestly, it's pretty nice — this isn't just theory. This blog uses that approach. I covered the details in a [previous post](/en/blog/what-is-astro). The impact was immediate: the technical complexity is almost gone, and my focus shifted back to writing. No more config drama or endless layers of dependencies.
 
@@ -42,7 +42,7 @@ There are a few reasons. And most of them aren't technical.
 
 **FOMO.** There's a subtle fear: if you just use HTML, you'll be seen as "unprofessional." No framework = outdated. Even though nobody actually says that. It's a voice in your own head.
 
-**AI does the same thing.** Ask AI to build a website. Its first answer is almost always `npx create-next-app`, `npm create vite`, or some other modern framework — even when you just want a one-page landing page.
+**AI does the same thing.** In my experience, AI also tends to suggest modern frameworks as the starting point. Ask AI to build a website — its first answer is almost always `npx create-next-app`, `npm create vite`, or some other modern framework, even when you just want a one-page landing page.
 
 This isn't the AI's fault. AI suggests solutions that appear most often in documentation, tutorials, open-source repositories, and the example projects in its training data. The web ecosystem today is dominated by frameworks — it makes sense that recommendations are framework-first too. But that doesn't mean it's always the best solution for your case.
 
@@ -54,13 +54,13 @@ These three reasons — tutorials, FOMO, and AI — are all valid. I've been the
 
 I'm not going to say frameworks are bad. Because they're not.
 
-An admin dashboard full of interactive charts? A SaaS app with real-time updates? Frameworks are the right fit there. No argument. When your needs start including authentication, interactive dashboards, complex routing, or deeply interconnected state — that's where frameworks show their strength.
+An admin dashboard full of interactive charts? A SaaS app with real-time updates? Applications that behave more like software than documents? That's where frameworks show their strength. When your needs start including authentication, deeply interconnected state, or complex app routing — a framework becomes a sensible choice.
+
+Frameworks also bring real advantages: consistent architectural patterns, mature library ecosystems, and a comfortable developer experience. If your project genuinely calls for those things, using a framework makes perfect sense.
 
 But if you're building a personal blog, a portfolio, a landing page, documentation, a company profile... the question isn't "which framework," it's _"do I even need one?"_
 
 And if the answer is no, that's not bad news.
-
-But what if you still want the comfort of writing components? I totally get that. There are options that give you both: the ease of a component system, with plain HTML as the output.
 
 Here's the thing: don't start with the framework. Start with what you need. Then pick the tool.
 
@@ -68,23 +68,19 @@ Here's the thing: don't start with the framework. Start with what you need. Then
 
 ## What Changes Is How You Think
 
-When you stop thinking about frameworks, your brain gets quieter.
-
-Not because of performance or deployment — though those improve too. But because your focus shifts.
+When you stop thinking about frameworks, your brain gets quieter. Not because of performance or deployment — though those improve too. But because your focus shifts.
 
 Your brain has been busy: "How do I implement this?" "What components?" "Which state management?" When all you wanted to do was one thing: write content.
 
-Let go of that mindset, and the question changes. It's no longer "how do I build this," but "what do I actually want to say?"
+Let go of that mindset, and the question changes. It's no longer "how do I build this," but "what do I actually want to say?" That's a huge difference. It's not about technology. It's about mental posture.
 
-That's a huge difference. It's not about technology. It's about mental posture.
-
-I felt this myself while writing this blog. After adopting the approach I mentioned earlier, my focus shifted from architecture to writing. Not because what I was using was fancy — but because there were no more unnecessary layers.
+I felt this myself writing this blog: my focus shifted from architecture to writing. Not because what I was using was fancy — but because there were no more unnecessary layers.
 
 How? Up to you. What matters is realizing there's a path besides `npx create-next-app`.
 
 ---
 
-Next time your hands automatically type `npx create-next-app`, stop for a second.
+Before your hands automatically type `npx create-next-app`, stop for a second.
 
 Ask yourself:
 
