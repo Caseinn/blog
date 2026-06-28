@@ -1,0 +1,97 @@
+---
+title: 'Why Are You Using a Framework for a Static Website?'
+description: "It's not about which framework is best — it's about whether you even need one."
+pubDate: 2026-06-28
+tags: [web-development, static-site, frontend, framework]
+categories: [Web Development]
+translationKey: framework-static-website
+toc: true
+---
+
+So here's the story.
+
+I used to use Next.js for everything. Blog. Portfolio. Landing page. Every time I had a website idea, my hands would just type `npx create-next-app`.
+
+One day it hit me: it's like ordering fried rice and getting the entire kitchen. All I needed was the rice — the content. But what came with it: a runtime, a router, webpack, state management, hydration. All of that for a page that's just text and images.
+
+That's when I stopped. And finally asked myself: _"if all I need is the rice, why am I buying the kitchen?"_
+
+---
+
+## Turns Out the Answer Is Simple
+
+The answer comes back to a basic principle: send the browser only what it actually needs. Nothing more.
+
+Sounds simple. But in reality, most frameworks don't work that way. They send everything — the runtime, the router, the hydration logic — even for a page that's just text.
+
+There's a different approach. The concept is called [islands architecture](https://jasonformat.com/islands-architecture/): most of the page stays as plain HTML. Only the parts that actually need interaction — a comment section, a search form — get JavaScript. The rest? Leave it alone.
+
+I've tried it and, honestly, it's pretty nice. This blog uses that approach, and the side effect hit me hard: the technical complexity is almost gone, and my focus shifted back to writing. No more config drama or endless layers of dependencies.
+
+But this raises a more interesting question: _why do we always jump to a framework first?_ When the principle is that simple?
+
+---
+
+## Why Is the First Reflex Always a Framework?
+
+Why do I — and probably you too — automatically type `npx create-...` the moment I get an idea for a website?
+
+There are a few reasons. And most of them aren't technical.
+
+**Tutorials and bootcamps teach frameworks from day one.** You type `create-react-app` before understanding the DOM. You learn components before you know what an HTML form is. The frontend education ecosystem has turned frameworks into the starting point, not a tool you reach for when you actually need it.
+
+**FOMO.** There's a subtle fear: if you just use HTML, you'll be seen as "unprofessional." No framework = outdated. Even though nobody actually says that. It's a voice in your own head.
+
+**AI does the same thing.** For some reason, every time you ask AI to build a website, its first answer is almost always `npx create-next-app`, `npm create vite`, or some other modern framework. Even when you just want a one-page landing page. Ask for a portfolio? `create-next-app`. Company profile? `create-next-app`. Over time this becomes a quiet confirmation: if the AI jumps straight to a framework, well, it must be the right way.
+
+But AI is just reflecting its training data. Tutorials, documentation, blog posts, code on GitHub — most of it teaches framework-first. AI doesn't "choose" a framework because it's the best solution. It "chooses" it because that's what shows up most in the data it learned from.
+
+These three reasons — tutorials, FOMO, and AI — are all valid. I've been there too. But there's one question nobody seems to ask: _if the project is entirely static, are these reasons still good enough?_
+
+---
+
+## Not Saying Frameworks Are Evil
+
+I'm not going to say frameworks are bad. Because they're not.
+
+Building an admin dashboard full of interactive charts, filterable tables, and interdependent forms? Use a framework. Next.js or SvelteKit makes sense there.
+
+Building a SaaS app with real-time updates, complex state management, and authentication? A framework is the sane choice.
+
+But if you're building:
+
+A personal blog. A portfolio. A landing page. Documentation. A company profile.
+
+The question "which framework should I use?" might not be the right one. A better one: _"do I even need a framework?"_
+
+And if the answer is no, that's not bad news. HTML and CSS are incredibly powerful now. Flexbox. Grid. Custom properties. Container queries. We used to need frameworks for complex layouts — now the browser handles it on its own.
+
+But if you still want the comfort of writing components — and I totally get that — there are options that give you both: the ease of a component system, with plain HTML as the output. I wrote about the one I use every day in a [previous post](/blog/en/what-is-astro-anyway).
+
+---
+
+## What Changes Is How You Think
+
+There's one thing that's hard to explain until you try it yourself: when you let go of the framework, your brain gets quieter.
+
+Not because the page loads faster — though it does. Not because deployment is simpler — though it is.
+
+But because your focus shifts.
+
+In framework mode, your brain is busy: "How do I implement this in Next.js?" "What components should I create?" "What state management should I use?" When all you wanted to do was one thing: write content.
+
+Without a framework, the question changes: "What do I actually want to say?"
+
+That's a huge difference. It's not about technology. It's about mental posture.
+
+While writing this blog, after adopting that approach, I felt my focus naturally shift from architecture to writing. Not because what I was using was fancy — but because there were no more unnecessary layers demanding my attention.
+
+There's really just one difference: on one side you're busy with frameworks, on the other you're busy with content. That's it.
+
+How? Up to you. Use a static site generator if you want. Plain HTML works too. What matters is realizing there's a path besides `npx create-next-app`.
+
+---
+
+Here's the bottom line: before you type `npx create-...`, ask yourself — _"does this page really need all of that?"_
+
+Sometimes the answer is: no. And that's not bad news. That's good news.
