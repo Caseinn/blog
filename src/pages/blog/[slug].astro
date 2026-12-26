@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import PageShell from '@/components/layout/page-shell.astro';
+import PostArticle from '@/components/blog/post-article.astro';
+import { getPostEntry, getPostStaticPaths, toPostSummary } from '@/lib/posts';
+import { createPostSeoData } from '@/lib/seo';
+
+export async function getStaticPaths() {
+	return getPostStaticPaths();
+}
+
+const entry = await getPostEntry(Astro.params.slug);
+if (!entry) {
+	throw new Error('Post not found');
+}
+
+const { Content } = await render(entry);
+const post = await toPostSummary(entry);
+const seo = createPostSeoData(Astro.site, post, Astro.url.pathname);
+---
+
+<PageShell seo={seo} currentPath="/archive">
+	<PostArticle post={post}>
+		<Content />
+	</PostArticle>
+</PageShell>

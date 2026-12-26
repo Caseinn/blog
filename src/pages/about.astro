@@ -1,0 +1,11 @@
+---
+import { AboutPage } from '@/components/about/about-page';
+import PageShell from '@/components/layout/page-shell.astro';
+import { createAboutSeoData } from '@/lib/seo';
+
+const seo = createAboutSeoData(Astro.site, Astro.url.pathname);
+---
+
+<PageShell seo={seo} currentPath="/about">
+	<AboutPage />
+</PageShell>

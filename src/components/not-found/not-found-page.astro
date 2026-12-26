@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@/components/layout/base-layout.astro';
+import { SiteLogo } from '@/components/layout/site-logo';
+import { SocialLinks } from '@/components/layout/social-links';
+import { buttonVariants } from '@/components/ui/button';
+import { createNotFoundSeoData } from '@/lib/seo';
+import { siteAuthor, siteHandle, siteName } from '@/lib/site';
+import { cn } from '@/lib/utils';
+
+const seo = createNotFoundSeoData(Astro.site);
+const homeLinkClass = cn(
+	buttonVariants({ variant: 'default', size: 'sm' }),
+	'font-mono text-[11px] tracking-wide',
+);
+const archiveLinkClass = cn(
+	buttonVariants({ variant: 'outline', size: 'sm' }),
+	'font-mono text-[11px] tracking-wide',
+);
+---
+
+<BaseLayout seo={seo}>
+	<main class="mx-auto flex min-h-screen w-full max-w-3xl items-center justify-center px-5 py-10">
+		<section class="border-border bg-card w-full rounded-xl border p-6 sm:p-8">
+			<a
+				href="/"
+				class="text-foreground inline-flex items-center gap-2 rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)]"
+			>
+				<SiteLogo />
+			</a>
+			<div class="text-muted-foreground mt-6 font-mono text-[11px] tracking-[0.2em]">
+				404 — Not Found
+			</div>
+			<h1 class="mt-4 font-mono text-3xl font-medium tracking-tight sm:text-4xl">Nothing Here.</h1>
+			<p class="text-muted-foreground mt-3 max-w-[65ch] text-[15px] leading-[1.6]">
+				We couldn't find this page. It may have moved or been removed. Try the blog archive or head
+				back home.
+			</p>
+			<div class="mt-6 flex flex-wrap items-center gap-2">
+				<a href="/" class={homeLinkClass}>
+					Back to Home
+				</a>
+				<a href="/archive" class={archiveLinkClass}>
+					Browse Archive
+				</a>
+			</div>
+			<div class="border-border/60 text-muted-foreground mt-8 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t pt-4 font-mono text-[10px]">
+				<span>
+					{siteName} — {siteAuthor} ({siteHandle})
+				</span>
+				<span class="inline-flex items-center gap-3">
+					<SocialLinks
+						className="hover:text-foreground inline-flex items-center transition-colors"
+						iconClassName="size-3.5"
+					/>
+				</span>
+			</div>
+		</section>
+	</main>
+</BaseLayout>
