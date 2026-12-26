@@ -1,46 +1,16 @@
-import js from '@eslint/js';
-import tseslint from '@typescript-eslint/eslint-plugin';
-import tsparser from '@typescript-eslint/parser';
-import astro from 'eslint-plugin-astro';
-import jsxA11y from 'eslint-plugin-jsx-a11y';
+import eslintPluginAstro from 'eslint-plugin-astro';
+import tseslint from 'typescript-eslint';
 
 export default [
-  js.configs.recommended,
-  {
-    files: ['**/*.{ts,tsx}'],
-    languageOptions: {
-      parser: tsparser,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-      },
-      globals: {
-        Headers: 'readonly',
-        Response: 'readonly',
-        Request: 'readonly',
-        fetch: 'readonly',
-      },
-    },
-    plugins: {
-      '@typescript-eslint': tseslint,
-    },
-    rules: {
-      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-      '@typescript-eslint/no-explicit-any': 'warn',
-    },
-  },
-  ...astro.configs.recommended,
-  {
-    files: ['**/*.astro'],
-    plugins: {
-      'jsx-a11y': jsxA11y,
-    },
-    rules: {
-      'jsx-a11y/alt-text': 'warn',
-      'jsx-a11y/anchor-has-content': 'warn',
-    },
-  },
-  {
-    ignores: ['dist/**', '.astro/**', 'node_modules/**', 'public/_pagefind/**'],
-  },
+	{ ignores: ['dist/**', '.astro/**', 'node_modules/**'] },
+	...tseslint.configs.recommended,
+	...eslintPluginAstro.configs.recommended,
+	{
+		files: ['**/*.astro'],
+		languageOptions: {
+			parserOptions: {
+				parser: tseslint.parser,
+			},
+		},
+	},
 ];
