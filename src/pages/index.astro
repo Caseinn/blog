@@ -1,0 +1,14 @@
+---
+import { HomePage } from '@/components/home/home-page';
+import PageShell from '@/components/layout/page-shell.astro';
+import { getPostCount, getRecentPosts } from '@/lib/posts';
+import { createHomeSeoData } from '@/lib/seo';
+
+const recentPosts = await getRecentPosts(5);
+const totalCount = await getPostCount();
+const seo = createHomeSeoData(Astro.site, Astro.url.pathname);
+---
+
+<PageShell seo={seo} currentPath="/">
+	<HomePage recentPosts={recentPosts} totalCount={totalCount} />
+</PageShell>
