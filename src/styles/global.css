@@ -1,994 +1,236 @@
-﻿/*
- * Tailwind CSS v4 + daisyUI v5 entry point.
- * See https://daisyui.com/docs/install/ for the canonical install steps.
- *
- * Theme palette for Caseinn Blog.
- * Light grey page background, indigo-blue
- * primary, white cards, generous typography.
- */
-
 @import 'tailwindcss';
-@plugin 'daisyui' {
-  themes: false; /* we provide our own themes below */
-  logs: false;
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/geist';
+
+@font-face {
+	font-family: 'Geist Mono';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/geist-mono-latin.woff2') format('woff2');
 }
 
-/* ---------- Alert plugin safelist ---------- */
-/* Force Tailwind to emit classes used by the remark-alert plugin, which
-   generates raw HTML that the content scanner may not see at build time. */
-@source inline('alert-{info,success,warning,error,soft,outline,dash,vertical,horizontal}');
-@source inline('sm:alert-horizontal');
+@custom-variant dark (&:is(.dark *));
 
-/* ---------- Caseinn LIGHT ---------- */
-@plugin 'daisyui/theme' {
-  name: 'caseinn-light';
-  default: true;
-  prefersdark: false;
-  color-scheme: light;
-
-  /* Page bg / cards / dividers / body text */
-  --color-base-100: oklch(100% 0 0); /* card bg (white)         */
-  --color-base-200: oklch(97% 0.0015 264); /* page bg #f6f7f8         */
-  --color-base-300: oklch(91% 0.0025 264); /* dividers #e8e8e8        */
-  --color-base-content: oklch(20% 0.012 264); /* near-black text         */
-
-  /* Indigo-blue primary (~ #2a408e) */
-  --color-primary: oklch(45% 0.135 264);
-  --color-primary-content: oklch(99% 0.003 264);
-
-  --color-secondary: oklch(70% 0.11 200);
-  --color-secondary-content: oklch(15% 0.02 264);
-
-  --color-accent: oklch(76% 0.135 75);
-  --color-accent-content: oklch(20% 0.02 75);
-
-  --color-neutral: oklch(35% 0.01 264);
-  --color-neutral-content: oklch(98% 0.003 264);
-
-  --color-info: oklch(70% 0.13 230);
-  --color-info-content: oklch(15% 0.02 230);
-
-  --color-success: oklch(72% 0.15 145);
-  --color-success-content: oklch(15% 0.02 145);
-
-  --color-warning: oklch(80% 0.15 80);
-  --color-warning-content: oklch(20% 0.02 80);
-
-  --color-error: oklch(60% 0.22 27);
-  --color-error-content: oklch(99% 0.005 27);
-
-  --radius-selector: 0.375rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.5rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
+:root {
+	--background: #ffffff;
+	--foreground: #0a0a0a;
+	--card: #ffffff;
+	--card-foreground: #0a0a0a;
+	--popover: #ffffff;
+	--popover-foreground: #0a0a0a;
+	--primary: #0a0a0a;
+	--primary-foreground: #fafafa;
+	--secondary: #f5f5f5;
+	--secondary-foreground: #0a0a0a;
+	--muted: #f5f5f5;
+	--muted-foreground: #6e6e6e;
+	--accent: #f5f5f5;
+	--accent-foreground: #0a0a0a;
+	--destructive: #c23434;
+	--border: #d6d6d6;
+	--input: #d6d6d6;
+	--ring: #0a0a0a59;
+	--chart-1: #0a0a0a;
+	--chart-2: #525252;
+	--chart-3: #6e6e6e;
+	--chart-4: #a3a3a3;
+	--chart-5: #d6d6d6;
+	--radius: 0rem;
+	--sidebar: #fafafa;
+	--sidebar-foreground: #0a0a0a;
+	--sidebar-primary: #0a0a0a;
+	--sidebar-primary-foreground: #fafafa;
+	--sidebar-accent: #f5f5f5;
+	--sidebar-accent-foreground: #0a0a0a;
+	--sidebar-border: #d6d6d6;
+	--sidebar-ring: #0a0a0a59;
 }
 
-/* ---------- Caseinn DARK ---------- */
-@plugin 'daisyui/theme' {
-  name: 'caseinn-dark';
-  default: false;
-  prefersdark: true;
-  color-scheme: dark;
-
-  /* Dark mode: #1b1b1e for the page and #1e1e1f for cards */
-  --color-base-100: oklch(22% 0.005 264);
-  --color-base-200: oklch(20% 0.005 264);
-  --color-base-300: oklch(28% 0.008 264);
-  --color-base-content: oklch(86% 0.01 264);
-
-  /* Lighter indigo for dark mode contrast (~ #7895d4) */
-  --color-primary: oklch(72% 0.11 264);
-  --color-primary-content: oklch(15% 0.015 264);
-
-  --color-secondary: oklch(75% 0.09 200);
-  --color-secondary-content: oklch(15% 0.015 264);
-
-  --color-accent: oklch(80% 0.13 75);
-  --color-accent-content: oklch(15% 0.015 75);
-
-  --color-neutral: oklch(28% 0.01 264);
-  --color-neutral-content: oklch(95% 0.005 264);
-
-  --color-info: oklch(72% 0.12 230);
-  --color-info-content: oklch(15% 0.015 230);
-
-  --color-success: oklch(72% 0.14 145);
-  --color-success-content: oklch(15% 0.015 145);
-
-  --color-warning: oklch(80% 0.15 80);
-  --color-warning-content: oklch(15% 0.015 80);
-
-  --color-error: oklch(72% 0.18 27);
-  --color-error-content: oklch(15% 0.015 27);
-
-  --radius-selector: 0.375rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.5rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
+@theme inline {
+	--font-heading: var(--font-sans);
+	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'Geist Mono', ui-monospace, monospace;
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ---------- Custom tokens (non-daisyUI) ---------- */
-@theme {
-  /* Sidebar gradient */
-  --color-sidebar-from: oklch(99% 0 0);
-  --color-sidebar-to: oklch(95% 0.005 264);
-  --color-sidebar-text: oklch(40% 0.01 264);
-  --color-sidebar-muted: oklch(50% 0.012 264);
-
-  /* Sidebar/panel widths — 260px sidebar, 300px on large screens */
-  --width-sidebar: 16.25rem; /* 260px */
-  --width-sidebar-lg: 18.75rem; /* 300px (>=1650px) */
-  --width-panel: 13.75rem; /* 220px */
-
-  /* Top bar height: 3rem */
-  --height-topbar: 3rem; /* 48px */
-
-  /* Reading column max width on post pages */
-  --width-prose: 50rem;
-
-  /* Fonts — configured via Astro Fonts API (astro.config.mjs) */
-  --font-sans: var(--font-source-sans-3, system-ui, sans-serif);
-  --font-mono: var(--font-jetbrains-mono, ui-monospace, monospace);
+.dark {
+	--background: #0a0a0a;
+	--foreground: #fafafa;
+	--card: #0a0a0a;
+	--card-foreground: #fafafa;
+	--popover: #101010;
+	--popover-foreground: #fafafa;
+	--primary: #fafafa;
+	--primary-foreground: #0a0a0a;
+	--secondary: #171717;
+	--secondary-foreground: #fafafa;
+	--muted: #171717;
+	--muted-foreground: #8f8f8f;
+	--accent: #171717;
+	--accent-foreground: #fafafa;
+	--destructive: #ec6a6a;
+	--border: #242424;
+	--input: #242424;
+	--ring: #fafafa66;
+	--chart-1: #fafafa;
+	--chart-2: #b0b0b0;
+	--chart-3: #8f8f8f;
+	--chart-4: #5e5e5e;
+	--chart-5: #3d3d3d;
+	--sidebar: #101010;
+	--sidebar-foreground: #fafafa;
+	--sidebar-primary: #fafafa;
+	--sidebar-primary-foreground: #0a0a0a;
+	--sidebar-accent: #171717;
+	--sidebar-accent-foreground: #fafafa;
+	--sidebar-border: #242424;
+	--sidebar-ring: #fafafa66;
 }
 
-[data-theme='caseinn-dark'] {
-  --color-sidebar-from: oklch(20% 0.005 264);
-  --color-sidebar-to: oklch(17% 0.005 264);
-  --color-sidebar-text: oklch(75% 0.01 264);
-  --color-sidebar-muted: oklch(55% 0.012 264);
-}
-
-/* ---------- Base layer ---------- */
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-  }
-
-  body {
-    @apply bg-base-200 text-base-content min-h-screen antialiased;
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
-  }
-
-  :focus-visible {
-    @apply outline-primary outline-2 outline-offset-2;
-  }
-
-  ::selection {
-    @apply bg-primary/25 text-base-content;
-  }
-
-  /* ---------- Astro View Transitions (subtle fade + lift) ---------- */
-  /* Astro tags the whole page with view-transition-name: root by default.
-     We override the default slide animation with a soft fade combined
-     with a tiny upward translation so navigations feel smooth but clearly
-     animated. */
-  @keyframes page-fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes page-fade-out {
-    from {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-  }
-  ::view-transition-old(root) {
-    animation: page-fade-out 280ms cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
-  ::view-transition-new(root) {
-    animation: page-fade-in 360ms cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation: none;
-    }
-  }
-
-  /* Anchored headings (rehype-autolink-headings, behavior:"wrap") */
-  .heading-anchor {
-    @apply text-inherit no-underline;
-  }
-  .heading-anchor:hover::after {
-    content: '#';
-    @apply text-base-content/30 ml-2;
-  }
-
-  /* Custom scrollbar (Webkit) — thin grey thumb */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: color-mix(in oklab, var(--color-base-content) 20%, transparent);
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: color-mix(in oklab, var(--color-base-content) 35%, transparent);
-  }
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
 }
 
-/* ---------- Layout chrome ---------- */
-@layer components {
-  /* Left sidebar — always pinned to the extreme left of the viewport. */
-  .sidebar {
-    @apply border-base-300 fixed inset-y-0 left-0 z-40 flex flex-col items-center border-r px-4 py-6;
-    width: var(--width-sidebar);
-    background: linear-gradient(180deg, var(--color-sidebar-from) 0%, var(--color-sidebar-to) 100%);
-    color: var(--color-sidebar-text);
-    transition: transform 0.3s ease;
-  }
-  @media (max-width: 1023px) {
-    .sidebar {
-      transform: translateX(-100%);
-    }
-    .sidebar.is-open {
-      transform: translateX(0);
-    }
-  }
-  @media (min-width: 1650px) {
-    .sidebar {
-      width: var(--width-sidebar-lg);
-    }
-  }
-
-  .main-wrapper {
-    @apply flex min-h-screen w-full flex-col overflow-visible px-4 sm:px-6;
-  }
-  @media (min-width: 1024px) {
-    .main-wrapper {
-      margin-left: var(--width-sidebar);
-      width: calc(100% - var(--width-sidebar));
-      max-width: calc(100% - var(--width-sidebar));
-      padding-left: 3rem;
-      padding-right: 3rem;
-    }
-  }
-  @media (min-width: 1280px) {
-    .main-wrapper {
-      padding-left: 3.5rem;
-      padding-right: 3.5rem;
-    }
-  }
-  @media (min-width: 1650px) {
-    .main-wrapper {
-      margin-left: var(--width-sidebar-lg);
-      width: calc(100% - var(--width-sidebar-lg));
-      max-width: calc(100% - var(--width-sidebar-lg));
-    }
-  }
-
-  /* Inner shell that horizontally centers the main content (topbar +
-     post cards + panel + footer) inside the area to the right of the
-     sidebar. Capped at 1250px. */
-  .shell {
-    @apply mx-auto flex w-full flex-1 flex-col overflow-visible;
-    max-width: 1250px;
-  }
-
-  /* Top bar — uses min-height (not a fixed height) plus vertical padding
-     so the controls aren't flush against the browser chrome on either
-     mobile or desktop. */
-  .topbar {
-    @apply bg-base-200/80 supports-backdrop-filter:bg-base-200/70 sticky top-0 z-30 flex min-h-(--height-topbar) items-center justify-between gap-3 overflow-visible py-2 backdrop-blur sm:py-3;
-  }
-
-  /* Right rail wrapper. Holds the global Panel widget followed by an
-     optional aside-bottom slot (e.g. the post TOC). The rail intentionally
-     does NOT use `self-start` so that, on long pages, it stretches to
-     match `<main>`'s height — giving any sticky child (e.g. the TOC)
-     enough vertical room to remain pinned while the article scrolls. */
-  .panel-rail {
-    @apply hidden shrink-0 pt-6 text-sm xl:block;
-    width: var(--width-panel);
-  }
-  @media (min-width: 1440px) {
-    .panel-rail {
-      width: 15rem; /* 240px */
-    }
-  }
-  @media (min-width: 1650px) {
-    .panel-rail {
-      width: 16.25rem; /* 260px */
-    }
-  }
-  .panel-rail > * + * {
-    margin-top: 2rem;
-  }
-  /* Search slot inside the topbar — on xl+ its width matches the right
-     panel rail so the search pill aligns vertically over the panel column.
-     Below xl, the right rail is hidden so the slot shrinks to fit. */
-  .topbar__search {
-    @apply flex shrink-0 items-center justify-start gap-2 overflow-visible px-1;
-  }
-  @media (min-width: 1280px) {
-    .topbar__search {
-      width: calc(var(--width-panel) + 2.5rem); /* rail width + gap-10 */
-      padding-left: 2.5rem; /* mirror gap-10 between main and rail */
-    }
-  }
-  @media (min-width: 1440px) {
-    .topbar__search {
-      width: calc(15rem + 2.5rem);
-    }
-  }
-  @media (min-width: 1650px) {
-    .topbar__search {
-      width: calc(16.25rem + 2.5rem);
-    }
-  }
-  /* Search row at the very top of the right panel rail. */
-  .panel-rail__search {
-    @apply w-full;
-  }
-
-  /* Inner Panel widget (Recently Updated + Trending Tags). Width and
-     visibility are owned by the rail wrapper, so this is content-only. */
-  .panel {
-    @apply block text-sm;
-  }
-
-  /* Subtle left rail for aside items (Recently Updated, TOC, etc.).
-     Each item gets a faint left border that turns primary on hover/active. */
-  .aside-list {
-    @apply flex flex-col;
-    border-left: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
-  }
-  .aside-item {
-    @apply text-base-content/75 block py-1.5 pr-2 pl-3 text-sm transition;
-    margin-left: -1px;
-    border-left: 1px solid transparent;
-  }
-  .aside-item:hover {
-    @apply text-primary;
-    border-left-color: var(--color-primary);
-  }
-  .aside-item[data-active='true'] {
-    @apply text-primary font-semibold;
-    border-left-color: var(--color-primary);
-  }
-
-  /* Post card — horizontal layout */
-  .post-card {
-    @apply border-base-300 bg-base-100 mb-5 overflow-hidden rounded-md border transition hover:-translate-y-0.5 hover:shadow-[0_2px_4px_-1px_rgba(0,0,0,0.05),0_4px_12px_rgba(0,0,0,0.08)];
-  }
-  .post-card-link {
-    @apply grid grid-cols-1 gap-0 md:grid-cols-12;
-  }
-  /* Image cards can be fixed-size (default) or dynamic
-     based on `SITE.dynamicPostCardHeight`. */
-  .post-card-link.has-image {
-    @apply md:grid-cols-12;
-  }
-
-  .post-card-body {
-    @apply flex min-w-0 flex-col p-4 sm:p-5 md:col-span-7 md:p-6;
-  }
-  .post-card-body.full {
-    @apply md:col-span-12;
-  }
-  .post-card-link.no-image .post-card-body {
-    @apply md:p-5;
-  }
-  /* Title and description gain line-clamps so a very long title (or a
-     verbose description) cannot push the card past the fixed height. */
-  .post-card-title {
-    @apply text-base-content mt-0 text-2xl leading-snug font-bold tracking-tight sm:text-[1.55rem];
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .post-card-title.compact {
-    @apply md:text-[1.4rem];
-  }
-  @media (min-width: 768px) {
-    .post-card-link.has-image.dynamic-size .post-card-title {
-      display: block;
-      -webkit-line-clamp: unset;
-      line-clamp: unset;
-      -webkit-box-orient: unset;
-      overflow: visible;
-    }
-    .post-card-link.has-image.dynamic-size .post-card-body > p {
-      -webkit-line-clamp: unset;
-      line-clamp: unset;
-      overflow: visible;
-      display: block;
-    }
-  }
-  .post-card-image-wrap {
-    @apply order-first overflow-hidden md:order-last md:col-span-5 md:flex md:flex-col;
-  }
-  .post-card-image {
-    @apply h-44 w-full object-cover md:min-h-0 md:flex-1 md:rounded-r-md;
-  }
+:root {
+	--scrollbar-track: #f5f5f5;
+	--scrollbar-thumb: #a3a3a3;
+	--scrollbar-thumb-hover: #6e6e6e;
 }
 
-/* ---------- Prose tuning for the post body ---------- */
-@layer components {
-  .prose-blog {
-    @apply text-base-content;
-    line-height: 1.75;
-    font-size: 1.0625rem;
-  }
-
-  .prose-blog h1,
-  .prose-blog h2,
-  .prose-blog h3,
-  .prose-blog h4 {
-    @apply text-base-content scroll-mt-24 font-semibold tracking-tight;
-  }
-  .prose-blog h1 {
-    @apply mt-8 mb-4 text-3xl;
-  }
-  .prose-blog h2 {
-    @apply border-base-300 mt-10 mb-4 border-b pb-2 text-2xl;
-  }
-  .prose-blog h3 {
-    @apply mt-8 mb-3 text-xl;
-  }
-  .prose-blog h4 {
-    @apply mt-6 mb-2 text-lg;
-  }
-  .prose-blog p {
-    @apply my-4;
-  }
-  .prose-blog a:not(.heading-anchor) {
-    @apply text-primary decoration-primary/30 hover:decoration-primary underline underline-offset-2;
-  }
-  .prose-blog a.heading-anchor {
-    @apply text-inherit no-underline;
-  }
-  .prose-blog ul {
-    @apply my-4 list-disc pl-6;
-  }
-  .prose-blog ol {
-    @apply my-4 list-decimal pl-6;
-  }
-  .prose-blog blockquote {
-    @apply border-primary/50 bg-base-200 text-base-content/80 my-6 rounded-r-sm border-l-4 px-4 py-2 italic;
-  }
-  .prose-blog hr {
-    @apply border-base-300 my-10;
-  }
-  .prose-blog code:not(pre code) {
-    @apply bg-base-200 text-accent rounded px-1.5 py-0.5 font-mono text-[0.92em];
-    font-family: var(--font-mono);
-  }
-  .prose-blog pre {
-    @apply border-base-300 relative my-6 overflow-x-auto rounded-md border p-4 text-sm leading-relaxed;
-    font-family: var(--font-mono);
-  }
-  .prose-blog pre code {
-    @apply bg-transparent p-0;
-  }
-  .prose-blog img {
-    @apply border-base-300 mx-auto my-6 rounded-md border;
-    max-width: 100%;
-    height: auto;
-  }
-
-  /* Figures — mirror the hero image treatment so the caption feels
-     visually attached to the image rather than floating below. */
-  .prose-blog figure {
-    @apply my-6;
-  }
-  .prose-blog figure > img,
-  .prose-blog figure > picture > img {
-    @apply mx-auto rounded-md border-0;
-    margin-top: 0;
-    margin-bottom: 0;
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
-  .prose-blog figcaption {
-    @apply text-base-content/70 mt-2 text-center text-xs italic;
-  }
-
-  /* Video embeds — responsive 16:9 iframe container */
-  .video-embed__frame {
-    @apply relative overflow-hidden rounded-md;
-    padding-bottom: 56.25%; /* 16:9 aspect ratio */
-    background: var(--color-sidebar-to);
-  }
-  .video-embed__frame > iframe {
-    @apply absolute inset-0 h-full w-full;
-    border: 0;
-  }
-
-  /* Hero image — contained within content width, using the sidebar's
-     subtle gradient as a placeholder background. */
-  .post-hero {
-    @apply mx-auto;
-    max-width: 100%;
-  }
-  .post-hero__frame {
-    @apply relative overflow-hidden rounded-md;
-    background: var(--color-sidebar-to);
-  }
-  .post-hero__img {
-    @apply block w-full;
-    height: auto;
-    object-fit: cover;
-  }
-  .prose-blog table {
-    @apply my-6 w-full border-collapse text-left text-sm;
-  }
-  .prose-blog table th,
-  .prose-blog table td {
-    @apply border-base-300 border px-3 py-2;
-  }
-  @media (max-width: 767px) {
-    .prose-blog table {
-      display: block;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .prose-blog table th,
-    .prose-blog table td {
-      white-space: nowrap;
-    }
-  }
-  .prose-blog table thead {
-    @apply bg-base-200;
-  }
-
-  /* Callouts (.callout.callout-info / -success / -warning / -error) */
-  .callout {
-    @apply my-6 rounded-md border-l-4 px-4 py-3;
-  }
-  .callout-info {
-    @apply border-info bg-info/10;
-  }
-  .callout-success {
-    @apply border-success bg-success/10;
-  }
-  .callout-warning {
-    @apply border-warning bg-warning/10;
-  }
-  .callout-error {
-    @apply border-error bg-error/10;
-  }
-
-  /* Alert plugin: only add space when alerts are stacked together. */
-  .prose-blog div[role='alert'] + div[role='alert'] {
-    @apply mt-4;
-  }
+.dark {
+	--scrollbar-track: #101010;
+	--scrollbar-thumb: #5e5e5e;
+	--scrollbar-thumb-hover: #8f8f8f;
 }
 
-/* ---------- Expressive Code -----------------------------
- * Code blocks are rendered by `astro-expressive-code`. It emits its own
- * scoped styles (`.expressive-code`) and drives the active theme via the
- * `[data-theme='caseinn-light' | 'caseinn-dark']` attribute on <html>
- * (configured via `themeCssSelector` in astro.config.mjs).
- *
- * The few overrides below just make the code-block frames sit nicely
- * inside our prose container.
- */
-@layer components {
-  .prose-blog .expressive-code {
-    @apply my-6;
-  }
-  .prose-blog .expressive-code pre {
-    @apply bg-transparent p-0;
-  }
-  .prose-blog :not(pre) > code {
-    @apply text-primary bg-base-200 rounded px-1.5 py-0.5 text-[0.9em] font-medium;
-  }
+html {
+	scrollbar-gutter: stable;
 }
 
-/* ---------- TOC sticky highlight (uses aside rail) ---------- */
-@layer components {
-  .toc ol {
-    border-left: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
-  }
-  .toc a {
-    @apply text-base-content/70 block py-1 pr-2 pl-3 text-sm transition-colors;
-    margin-left: -1px;
-    border-left: 1px solid transparent;
-  }
-  .toc a:hover {
-    @apply text-primary;
-    border-left-color: var(--color-primary);
-  }
-  .toc a[data-active='true'] {
-    @apply text-primary font-semibold;
-    border-left-color: var(--color-primary);
-  }
-  .toc .toc-level-3 a {
-    @apply pl-6;
-  }
-  .toc .toc-level-4 a {
-    @apply pl-9;
-  }
-
-  /* Smart TOC: H3/H4 entries are hidden until their parent H2 is the
-     active section (set by the scroll-spy script via data-section-active).
-     H2 entries are always visible. */
-  .toc .toc-level-3,
-  .toc .toc-level-4 {
-    display: none;
-  }
-  .toc .toc-level-3[data-section-active='true'],
-  .toc .toc-level-4[data-section-active='true'] {
-    display: list-item;
-    animation: toc-fade-in 180ms ease-out;
-  }
-
-  @keyframes toc-fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(-2px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+a[href],
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+summary {
+	cursor: pointer;
 }
 
-/* ---------- Sidebar nav ---------- */
-@layer components {
-  .nav {
-    @apply flex w-full flex-col gap-0.5;
-  }
-  .nav-link {
-    @apply relative flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[0.78rem] font-bold tracking-[0.07em] uppercase;
-    color: var(--color-sidebar-text);
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease;
-  }
-  .nav-link:hover {
-    color: var(--color-primary);
-    background: color-mix(in oklab, var(--color-primary) 4%, transparent);
-  }
-  .nav-link[aria-current='page'] {
-    color: var(--color-primary);
-    background: color-mix(in oklab, var(--color-primary) 8%, transparent);
-  }
-  .nav-link[aria-current='page']:hover {
-    background: color-mix(in oklab, var(--color-primary) 12%, transparent);
-  }
-  .nav-link i,
-  .nav-link svg {
-    @apply h-4 w-4 shrink-0;
-  }
-
-  .social {
-    @apply hover:text-primary flex h-9 w-9 items-center justify-center rounded-full transition;
-    color: var(--color-sidebar-text);
-    background: color-mix(in oklab, var(--color-sidebar-text) 10%, transparent);
-  }
-  .social:hover {
-    background: color-mix(in oklab, var(--color-primary) 14%, transparent);
-  }
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
 }
 
-/* ---------- Trending tag pill ---------- */
-@layer components {
-  .post-tag {
-    @apply border-primary/60 bg-base-100 text-primary hover:bg-primary hover:text-primary-content inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition;
-  }
+::-webkit-scrollbar-track {
+	background: var(--scrollbar-track);
 }
 
-/* ---------- Header search pill ---------- */
-@layer components {
-  .search-pill {
-    @apply border-base-300 bg-base-100 text-base-content/70 hover:text-base-content hover:border-base-content/30 inline-flex h-9 items-center gap-2 rounded-full border pr-1.5 pl-3 text-sm transition;
-  }
-  .search-pill__icon {
-    @apply shrink-0;
-  }
-  .search-pill__label {
-    @apply flex-1 truncate text-left;
-  }
-  .search-pill__kbd {
-    @apply border-base-300 bg-base-200 text-base-content/70 inline-flex h-6 min-w-6 items-center justify-center rounded-md border px-1.5 font-mono text-xs;
-  }
-  /* On narrow viewports the topbar gets crowded (hamburger + breadcrumb +
-     site title + search + language switcher), so collapse the search pill
-     to a circular icon-only button to free up horizontal space. */
-  @media (max-width: 1023px) {
-    .search-pill {
-      @apply h-9 w-9 justify-center gap-0 px-0;
-    }
-    .search-pill__label,
-    .search-pill__kbd {
-      display: none;
-    }
-  }
+::-webkit-scrollbar-thumb {
+	border: 2px solid var(--scrollbar-track);
+	background: var(--scrollbar-thumb);
 }
 
-/* ---------- Back-to-top floating button ---------- */
-@layer components {
-  .back-to-top {
-    @apply border-base-300 bg-base-100 text-base-content fixed right-6 bottom-6 z-30 flex h-11 w-11 items-center justify-center rounded-full border shadow-md transition;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .back-to-top.is-visible {
-    opacity: 1;
-    pointer-events: auto;
-  }
+::-webkit-scrollbar-thumb:hover {
+	background: var(--scrollbar-thumb-hover);
 }
 
-/* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
+::-webkit-scrollbar-corner {
+	background: var(--scrollbar-track);
 }
 
-/* ---------- Theme switch: circular reveal via View Transitions ---------- */
-/*
- * When the theme toggle fires, we wrap the swap in
- * `document.startViewTransition()`. The browser snapshots the old root
- * and cross-fades it with the new one. We replace the default fade with
- * a circular clip-path expanding from the cursor.
- *
- * Directional polish:
- *   - Switching TO dark: new (dark) image is revealed on top.
- *   - Switching TO light: old (dark) image is wiped away on top, so the
- *     light theme appears to peel through.
- */
-@supports (view-transition-name: root) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
+::-webkit-scrollbar-button {
+	display: none;
+}
 
-  /* Going to dark: animate the NEW snapshot in. */
-  html[data-theme-anim='to-dark']::view-transition-old(root) {
-    z-index: 1;
-  }
-  html[data-theme-anim='to-dark']::view-transition-new(root) {
-    z-index: 2;
-    animation: theme-reveal 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
+@supports not selector(::-webkit-scrollbar) {
+	html {
+		scrollbar-width: thin;
+		scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+	}
+}
 
-  /* Going to light: animate the OLD (dark) snapshot away. */
-  html[data-theme-anim='to-light']::view-transition-old(root) {
-    z-index: 2;
-    animation: theme-conceal 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-  html[data-theme-anim='to-light']::view-transition-new(root) {
-    z-index: 1;
-  }
+html.theme-switching {
+	view-transition-name: root !important;
+}
 
-  @keyframes theme-reveal {
-    from {
-      clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
-    }
-    to {
-      clip-path: circle(var(--theme-radius, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
-    }
-  }
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
 
-  @keyframes theme-conceal {
-    from {
-      clip-path: circle(var(--theme-radius, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
-    }
-    to {
-      clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
-    }
-  }
+::view-transition-new(root) {
+	animation: theme-reveal var(--theme-transition-duration, 0ms) cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+@keyframes theme-reveal {
+	from {
+		clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
+	}
+	to {
+		clip-path: circle(var(--theme-radius, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+	}
+}
+
+html.theme-transition,
+html.theme-transition body,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+	transition-property: background-color, border-color, color, fill, stroke !important;
+	transition-duration: 400ms !important;
+	transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-  }
-}
+	[data-slot='skeleton'] {
+		animation: none;
+	}
 
-/* ---------- Custom search modal (Pagefind headless API) ---------- */
-/*
- * The site uses Pagefind's headless `pagefind.js` API and renders all
- * results with our own Tailwind / daisyUI markup. We intentionally do
- * NOT load `pagefind-ui.css`, so none of Pagefind's default styles
- * apply. The rules below cover the few visual states the JS layer
- * cannot express purely with utility classes.
- */
-
-/* Highlight the keyboard-focused result. */
-.search-result[data-active='true'] {
-  background: color-mix(in oklab, var(--color-primary) 8%, transparent);
-}
-.search-result[data-active='true'] h3 {
-  color: var(--color-primary);
-}
-
-/* Hover wash mirrors the keyboard-focus state. */
-.search-result:hover {
-  background: color-mix(in oklab, var(--color-primary) 5%, transparent);
-}
-
-/* `<mark>` in result excerpts (Pagefind wraps matched terms). */
-[data-search-results] mark {
-  background: color-mix(in oklab, var(--color-warning) 30%, transparent);
-  color: var(--color-base-content);
-  padding: 0 0.15em;
-  border-radius: 0.2rem;
-  font-weight: 600;
-}
-
-/* Hide the native clear (×) the browser adds to <input type="search">. */
-[data-search-input]::-webkit-search-cancel-button,
-[data-search-input]::-webkit-search-decoration {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-/* =============================================
-   Archives timeline
-   ============================================= */
-#archives {
-  --tl-color: color-mix(in oklch, var(--color-base-content) 18%, transparent);
-  --tl-node: color-mix(in oklch, var(--color-base-content) 40%, transparent);
-  --tl-year-dot-bg: var(--color-base-100);
-  --tl-zebra: color-mix(in oklch, var(--color-base-content) 6%, transparent);
-  --tl-row-h: 2.5rem;
-  letter-spacing: 0.03rem;
-}
-
-#archives .year-block {
-  position: relative;
-}
-
-/* Year heading */
-#archives .year {
-  display: block;
-  position: relative;
-  height: 3rem;
-  line-height: 3rem;
-  font-size: 1.5rem;
-  padding-left: 6.5rem;
-  color: var(--color-base-content);
-}
-#archives .year::before {
-  content: '';
-  position: absolute;
-  width: 4px;
-  background-color: var(--tl-color);
-  left: 77px;
-  top: 0;
-  bottom: 0;
-}
-#archives .year-block.first .year::before {
-  top: 1.5rem;
-}
-#archives .year::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  width: 12px;
-  height: 12px;
-  left: 73px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 3px solid var(--tl-node);
-  background-color: var(--tl-year-dot-bg);
-  box-sizing: border-box;
-  z-index: 1;
-}
-
-/* Post list */
-#archives ul {
-  list-style: none;
-  padding-left: 0;
-  margin: 0;
-}
-
-#archives ul li {
-  position: relative;
-  padding-left: 6.5rem;
-  height: var(--tl-row-h);
-  line-height: var(--tl-row-h);
-  font-size: 1.1rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#archives ul li:nth-child(odd) {
-  background-image: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--tl-zebra) 8%,
-    var(--tl-zebra) 92%,
-    transparent 100%
-  );
-}
-
-#archives ul li::before {
-  content: '';
-  position: absolute;
-  width: 4px;
-  background-color: var(--tl-color);
-  top: 0;
-  left: 77px;
-  height: calc(var(--tl-row-h) + 1px);
-}
-#archives ul li:last-child::before {
-  height: var(--tl-row-h);
-}
-#archives section:last-child ul li:last-child::before {
-  height: calc(var(--tl-row-h) / 2);
-}
-
-/* Day + month labels */
-#archives .day,
-#archives .month {
-  position: absolute;
-  top: 0;
-  line-height: var(--tl-row-h);
-}
-#archives .day {
-  left: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-base-content);
-}
-#archives .month {
-  left: 2.5rem;
-  font-size: 85%;
-  color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
-  text-transform: capitalize;
-}
-
-#archives a {
-  color: var(--color-primary);
-}
-#archives a:hover {
-  text-decoration: underline;
-}
-
-/* Filled circle on the timeline at the post row. */
-#archives ul li > a::before {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  width: 8px;
-  height: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  left: 75px;
-  background-color: var(--tl-node);
-  z-index: 1;
-}
-
-@media (max-width: 575.98px) {
-  #archives {
-    letter-spacing: 0;
-  }
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
+	}
 }
