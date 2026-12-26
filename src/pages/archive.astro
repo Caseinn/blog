@@ -1,0 +1,13 @@
+---
+import { ArchivePage } from '@/components/archive/archive-page';
+import PageShell from '@/components/layout/page-shell.astro';
+import { getAllPosts } from '@/lib/posts';
+import { createArchiveSeoData } from '@/lib/seo';
+
+const posts = await getAllPosts();
+const seo = createArchiveSeoData(Astro.site, Astro.url.pathname);
+---
+
+<PageShell seo={seo} currentPath="/archive">
+	<ArchivePage posts={posts} />
+</PageShell>
