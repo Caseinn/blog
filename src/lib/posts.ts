@@ -60,6 +60,7 @@ export async function toPostSummary(entry: PostEntry): Promise<PostSummary> {
 		dateLabel: formatDate(date),
 		dayLabel: formatDayLabel(date),
 		dateTime: date.toISOString(),
+		updatedTime: entry.data.updatedDate?.toISOString(),
 		year: date.getFullYear(),
 		month: date.getMonth() + 1,
 		tags: entry.data.tags,

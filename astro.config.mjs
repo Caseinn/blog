@@ -20,6 +20,7 @@ export default defineConfig({
 				const pathname = new URL(page).pathname;
 				return (
 					!pathname.startsWith('/404') &&
+					!pathname.startsWith('/api/') &&
 					!pathname.startsWith('/data/') &&
 					pathname !== '/blog' &&
 					pathname !== '/blog/'
