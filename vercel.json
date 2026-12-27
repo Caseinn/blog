@@ -6,7 +6,7 @@
 			"headers": [
 				{
 					"key": "Content-Security-Policy",
-					"value": "default-src 'self'; base-uri 'self'; form-action 'self' https://github.com; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline' https://unpkg.com https://giscus.app; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data: https://unpkg.com; connect-src 'self' https://api.github.com https://github.com https://giscus.app https://unpkg.com; manifest-src 'self'; frame-src 'self' https://giscus.app; worker-src 'self' blob:; upgrade-insecure-requests"
+					"value": "default-src 'self'; base-uri 'self'; form-action 'self' https://github.com; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline' https://unpkg.com https://giscus.app; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data: https://unpkg.com https://cdn.jsdelivr.net; connect-src 'self' data: https://api.github.com https://github.com https://giscus.app https://unpkg.com https://www.githubstatus.com; manifest-src 'self'; frame-src 'self' https://giscus.app; worker-src 'self' blob:; upgrade-insecure-requests"
 				},
 				{
 					"key": "Strict-Transport-Security",
