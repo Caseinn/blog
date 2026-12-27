@@ -1,6 +1,9 @@
 ---
+import { PostActions } from '@/components/blog/post-actions';
 import { PostHeader } from '@/components/blog/post-header';
 import { pageContainer } from '@/lib/layout';
+import { buildPostActionLinks } from '@/lib/post-actions';
+import { resolveSiteOrigin } from '@/lib/seo';
 import type { PostSummary } from '@/types/post';
 
 interface Props {
@@ -9,10 +12,14 @@ interface Props {
 
 const { post } = Astro.props;
 const articleClass = `${pageContainer} pt-12 pb-16`;
+const actionLinks = buildPostActionLinks(resolveSiteOrigin(Astro.site), post);
 ---
 
 <article class={articleClass}>
 	<PostHeader post={post} />
+	<div class="mt-8">
+		<PostActions links={actionLinks} client:load />
+	</div>
 	<div class="mt-8 [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-[3px] [&_blockquote]:border-border [&_blockquote]:text-muted-foreground [&_blockquote]:mt-4 [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_blockquote]:italic [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:font-mono [&_h2]:text-[17px] [&_h2]:leading-[1.4] [&_h2]:font-medium [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-[15px] [&_h3]:font-medium [&_hr]:border-border [&_hr]:my-8 [&_img]:border-border [&_img]:my-6 [&_img]:h-auto [&_img]:w-full [&_img]:border [&_li]:pl-1 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_ol+p]:mt-4 [&_p]:mt-4 [&_p]:text-[15px] [&_p]:leading-[1.7] [&_p+p]:mt-4 [&_p:first-child]:mt-0 [&_p:has(>img)]:my-6 [&_pre]:bg-muted [&_pre]:mt-4 [&_pre]:overflow-x-auto [&_pre]:p-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 [&_ul+p]:mt-4">
 		<slot />
 	</div>

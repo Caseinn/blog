@@ -78,3 +78,12 @@ export interface SearchItem {
 	dateLabel: string;
 	tags: string[];
 }
+
+/**
+ * Links exposed on a post page for markdown export and AI chats.
+ */
+export interface PostActionLinks {
+	markdownPath: string;
+	chatgptUrl: string;
+	claudeUrl: string;
+}
