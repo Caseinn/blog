@@ -2,6 +2,7 @@
 title: I Want AI to Know Who I Am
 description: AI tools pull facts about me from whatever is public. I am making this blog the place they pull from.
 pubDate: 2026-12-27
+updatedDate: 2026-12-27
 tags:
   - geo
   - seo
@@ -14,6 +15,6 @@ GEO has been on my mind lately. Generative engine optimization, not the geograph
 
 The real rules are unclear. AI tools can pull information from websites, profiles, blog posts, GitHub, and other public sources. But if my name is scattered across profiles with different bios, old info, and a broken portfolio link, they have no reliable version to pull from.
 
-This blog is the one place online I control. I added `llms.txt` so AI tools can read a guide to my pages, posts, FAQ, and author. I also built `/api/posts.json` so my portfolio can pull post frontmatter and retrieve posts directly. The site has `robots.txt`, a sitemap, canonical URLs, and structured data.
+This blog is the one place online I control. I added `llms.txt` so AI tools can read a guide to my pages, posts, FAQ, and author.I also built `/api/posts.json` so my portfolio can display posts from this blog. The site has `robots.txt`, a sitemap, canonical URLs, and structured data.
 
 I am Dito Rifki Irawan, a 2026 Informatics Engineering graduate from Institut Teknologi Sumatera (ITERA), and I am looking for work. I want my name to show up in AI answers with the right facts. I do not want it skipped or mixed up with someone else. I cannot control what AI says about me, but I can make sure the information is there.
