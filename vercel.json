@@ -6,7 +6,7 @@
 			"headers": [
 				{
 					"key": "Content-Security-Policy",
-					"value": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+					"value": "default-src 'self'; base-uri 'self'; form-action 'self' https://github.com; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline' https://unpkg.com https://giscus.app; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data: https://unpkg.com; connect-src 'self' https://api.github.com https://github.com https://giscus.app https://unpkg.com; manifest-src 'self'; frame-src 'self' https://giscus.app; worker-src 'self' blob:; upgrade-insecure-requests"
 				},
 				{
 					"key": "Strict-Transport-Security",
@@ -30,7 +30,7 @@
 				},
 				{
 					"key": "Cross-Origin-Opener-Policy",
-					"value": "same-origin"
+					"value": "same-origin-allow-popups"
 				},
 				{
 					"key": "Cross-Origin-Resource-Policy",
