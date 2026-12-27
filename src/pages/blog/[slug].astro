@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import PageShell from '@/components/layout/page-shell.astro';
 import PostArticle from '@/components/blog/post-article.astro';
+import { GiscusComments } from '@/components/blog/giscus-comments';
 import { getPostEntry, getPostStaticPaths, toPostSummary } from '@/lib/posts';
 import { createPostSeoData } from '@/lib/seo';
 
@@ -23,4 +24,5 @@ const seo = createPostSeoData(Astro.site, post, Astro.url.pathname);
 	<PostArticle post={post}>
 		<Content />
 	</PostArticle>
+	<GiscusComments client:visible />
 </PageShell>
