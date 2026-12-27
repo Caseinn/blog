@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://caseinn.my.id/sitemap-index.xml
