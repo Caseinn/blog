@@ -27,11 +27,12 @@ export function PostHeader({ post }: PostHeaderProps): ReactNode {
 				</p>
 			) : null}
 			{post.cover ? (
-				<div className="border-border bg-muted mt-8 aspect-[3/2] w-full overflow-hidden border">
+				<div className="border-border bg-muted mt-8 w-full overflow-hidden border">
 					<CoverImage
 						cover={post.cover}
 						sizes="(min-width: 768px) 768px, calc(100vw - 40px)"
 						loading="eager"
+						className="h-auto!"
 					/>
 				</div>
 			) : null}
