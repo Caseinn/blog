@@ -13,6 +13,10 @@ function byNewest(a: PostEntry, b: PostEntry): number {
 	return diff !== 0 ? diff : a.id.localeCompare(b.id);
 }
 
+function getPostSlug(entry: PostEntry): string {
+	return entry.id.endsWith('/index') ? entry.id.slice(0, -'/index'.length) : entry.id;
+}
+
 async function getPublishedEntries(): Promise<PostEntry[]> {
 	const entries = await getCollection('posts', ({ data }) => !data.draft);
 	return entries.sort(byNewest);
@@ -50,7 +54,7 @@ export async function toPostSummary(entry: PostEntry): Promise<PostSummary> {
 	const date = entry.data.pubDate;
 
 	return {
-		id: entry.id,
+		id: getPostSlug(entry),
 		title: entry.data.title,
 		description: entry.data.description,
 		dateLabel: formatDate(date),
@@ -91,8 +95,8 @@ export async function getRecentPosts(limit = 5): Promise<PostSummary[]> {
  * @returns Post entry when found.
  */
 export async function getPostEntry(slug: string | undefined): Promise<PostEntry | undefined> {
-	const entries = await getCollection('posts', ({ id, data }) => id === slug && !data.draft);
-	return entries[0];
+	const entries = await getCollection('posts', ({ data }) => !data.draft);
+	return entries.find((entry) => getPostSlug(entry) === slug);
 }
 
 /**
@@ -113,7 +117,7 @@ export async function getPostBySlug(slug: string | undefined): Promise<PostSumma
  */
 export async function getPostStaticPaths(): Promise<{ params: { slug: string } }[]> {
 	const entries = await getPublishedEntries();
-	return entries.map((entry) => ({ params: { slug: entry.id } }));
+	return entries.map((entry) => ({ params: { slug: getPostSlug(entry) } }));
 }
 
 /**
