@@ -4,7 +4,7 @@ import { List, X } from '@phosphor-icons/react';
 import { SearchDialog } from '@/components/layout/search-dialog';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { SiteLogo } from '@/components/layout/site-logo';
+import { SiteMenu } from '@/components/layout/site-menu';
 import { SocialLinks } from '@/components/layout/social-links';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { pageContainer } from '@/lib/layout';
@@ -136,13 +136,7 @@ export function Navbar({ currentPath, searchItems }: NavbarProps): ReactNode {
 		<>
 			<header className="border-border bg-background sticky top-0 z-50 w-full border-b">
 				<div className={cn(pageContainer, 'flex min-h-[52px] items-center gap-4')}>
-					<a
-						href="/"
-						onClick={closeMenu}
-						className="text-foreground inline-flex h-11 shrink-0 items-center gap-2 rounded-sm text-sm font-medium tracking-tight outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)] md:h-8"
-					>
-						<SiteLogo />
-					</a>
+					<SiteMenu />
 
 					<div className="ml-auto flex items-center gap-2 md:gap-4">
 						<nav aria-label="Primary" className="hidden items-center gap-x-3.5 md:flex">
