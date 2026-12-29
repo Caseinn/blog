@@ -50,9 +50,8 @@ The deployed site also serves `public/admin/`: a static Sveltia CMS shell and it
 You need Bun and Node.js 22.23.4 or newer.
 
 1. Clone the repository and run `bun install`.
-2. Optional: set `SITE_URL` to the public origin used for canonical, sitemap, robots, and `llms.txt` URLs. It defaults to `https://blog.ditorifki.my.id`.
-3. Start the local dev server with `bun run dev`.
-4. Build with `bun run build` and deploy the `./dist/` output to any static host. `vercel.json` adds security headers for Vercel deployments, including CSP allowances for Giscus and the CMS.
+2. Start the local dev server with `bun run dev`.
+3. Build with `bun run build` and deploy the `./dist/` output to any static host. `vercel.json` adds security headers for Vercel deployments, including CSP allowances for Giscus and the CMS.
 
 ## Commands
 

@@ -3,8 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 
-const fallbackSite = 'https://blog.ditorifki.my.id';
-const site = process.env.SITE_URL ?? fallbackSite;
+const site = 'https://blog.ditorifki.my.id';
 
 export default defineConfig({
 	site,
