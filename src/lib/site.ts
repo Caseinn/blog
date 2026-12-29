@@ -64,6 +64,11 @@ export const siteAuthorSite = 'https://ditorifki.my.id';
 export const defaultSiteUrl = 'https://blog.ditorifki.my.id';
 
 /**
+ * Public host name shown in the footer.
+ */
+export const siteDomain = 'blog.ditorifki.my.id';
+
+/**
  * Social preview image path relative to the site root.
  */
 export const ogImagePath = '/og-image.png';

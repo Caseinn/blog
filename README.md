@@ -23,7 +23,7 @@ Astro reads every Markdown post from a content collection, filters out drafts, a
 - Search: press `Ctrl+K` or `Cmd+K`, or click Search in the navigation. Arrow keys move through results and Enter opens the active post.
 - Theme toggle: light and dark mode, stored locally, with an animated reveal when supported. Giscus comments follow the active theme.
 - About page: who writes here, what you will find, why I write, and an FAQ rendered from the same data used in structured markup.
-- Footer: navigation links, author link, social links, and a built-with-Astro note.
+- Footer: navigation links, author link, social links, and a copyright note.
 - Admin: `/admin` hosts Sveltia CMS for editing posts through GitHub. It is marked `noindex` and is not linked from the site navigation.
 - 404 page: custom not-found layout with links back to home and the archive.
 - Draft posts: hidden from home, archive, search, post routes, sitemap, and `llms.txt`.

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { SocialLinks } from '@/components/layout/social-links';
 import { pageContainer } from '@/lib/layout';
 import { footerNav } from '@/lib/navigation';
-import { siteAuthor, siteAuthorSite } from '@/lib/site';
+import { siteAuthor, siteAuthorSite, siteDomain } from '@/lib/site';
 
 interface FooterGroupProps {
 	label: string;
@@ -55,8 +55,8 @@ export function Footer(): ReactNode {
 				</FooterGroup>
 
 				<div className="text-muted-foreground mt-7 flex items-center justify-between font-mono text-xs">
-					<span>© {siteAuthor}</span>
-					<span>Built with Astro</span>
+					<span>© 2026 {siteAuthor}</span>
+					<span>{siteDomain}</span>
 				</div>
 			</div>
 		</footer>
