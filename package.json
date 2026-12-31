@@ -19,6 +19,7 @@
 		"prepare": "husky"
 	},
 	"dependencies": {
+		"@astrojs/markdown-remark": "^7.4.0",
 		"@astrojs/react": "^7.1.11",
 		"@astrojs/sitemap": "^3.7.8",
 		"@base-ui/react": "^1.10.0",
